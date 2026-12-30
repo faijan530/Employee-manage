@@ -1,0 +1,156 @@
+package com.elms;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.elms.dto.request.CreateEmployeeRequest;
+import com.elms.dto.request.CreateLeaveRequest;
+import com.elms.dto.request.LoginRequest;
+import com.elms.dto.request.RejectLeaveRequest;
+import com.elms.entity.User;
+import com.elms.enums.LeaveType;
+import com.elms.enums.Role;
+import com.elms.repository.DepartmentRepository;
+import com.elms.repository.UserRepository;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.LocalDate;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+
+@SpringBootTest
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+class ElmsWorkflowIntegrationTest {
+
+    @Autowired
+    private MockMvc mockMvc;
+    @Autowired
+    private ObjectMapper objectMapper;
+    @Autowired
+    private UserRepository userRepository;
+    @Autowired
+    private DepartmentRepository departmentRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    private Long engineeringDeptId;
+
+    @BeforeEach
+    void setUp() {
+        User admin = userRepository.findByEmailIgnoreCase("admin@elms.com").orElseThrow();
+        admin.setPasswordHash(passwordEncoder.encode("admin123"));
+        userRepository.save(admin);
+
+        engineeringDeptId = departmentRepository.findAllByOrderByNameAsc().stream()
+                .filter(d -> "ENG".equals(d.getCode()))
+                .findFirst()
+                .orElseThrow()
+                .getId();
+    }
+
+    @Test
+    void fullEmployeeLeaveApprovalWorkflow() throws Exception {
+        mockMvc.perform(get("/api/v1/employees"))
+                .andExpect(status().isUnauthorized());
+
+        String adminToken = login("admin@elms.com", "admin123");
+
+        String suffix = String.valueOf(System.nanoTime()).substring(8);
+        Long managerId = createEmployee(
+                adminToken, "MGR-" + suffix, "priya." + suffix + "@elms.com",
+                Role.MANAGER, null);
+        Long employeeId = createEmployee(
+                adminToken, "EMP-" + suffix, "rohan." + suffix + "@elms.com",
+                Role.EMPLOYEE, managerId);
+
+        String employeeToken = login("rohan." + suffix + "@elms.com", "password123");
+        String managerToken = login("priya." + suffix + "@elms.com", "password123");
+
+        mockMvc.perform(get("/api/v1/employees")
+                        .header("Authorization", "Bearer " + employeeToken))
+                .andExpect(status().isForbidden());
+
+        LocalDate start = LocalDate.now();
+        LocalDate end = start;
+        CreateLeaveRequest leaveReq = new CreateLeaveRequest(
+                LeaveType.CASUAL, start, end, "Family event");
+
+        MvcResult submitResult = mockMvc.perform(post("/api/v1/leaves")
+                        .header("Authorization", "Bearer " + employeeToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(leaveReq)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.status").value("PENDING"))
+                .andExpect(jsonPath("$.data.totalDays").value(1))
+                .andReturn();
+
+        Long leaveId = readData(submitResult).get("id").asLong();
+
+        mockMvc.perform(get("/api/v1/leaves/team/pending")
+                        .header("Authorization", "Bearer " + managerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.content[0].id").value(leaveId));
+
+        mockMvc.perform(patch("/api/v1/leaves/{id}/reject", leaveId)
+                        .header("Authorization", "Bearer " + managerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new RejectLeaveRequest("   "))))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(patch("/api/v1/leaves/{id}/approve", leaveId)
+                        .header("Authorization", "Bearer " + managerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status").value("APPROVED"));
+
+        mockMvc.perform(patch("/api/v1/leaves/{id}/cancel", leaveId)
+                        .header("Authorization", "Bearer " + employeeToken))
+                .andExpect(status().isConflict());
+
+        mockMvc.perform(get("/api/v1/leave-balances/employee/{id}", employeeId)
+                        .header("Authorization", "Bearer " + managerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].leaveType").value("CASUAL"))
+                .andExpect(jsonPath("$.data[0].usedDays").value(1))
+                .andExpect(jsonPath("$.data[0].remainingDays").value(11));
+    }
+
+    private String login(String email, String password) throws Exception {
+        MvcResult result = mockMvc.perform(post("/api/v1/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new LoginRequest(email, password))))
+                .andExpect(status().isOk())
+                .andReturn();
+        return readData(result).get("token").asText();
+    }
+
+    private Long createEmployee(
+            String adminToken, String code, String email, Role role, Long managerId) throws Exception {
+        CreateEmployeeRequest request = new CreateEmployeeRequest(
+                code, "Test", "User", email, "password123",
+                "9999999999", role.name(), LocalDate.now(), role, engineeringDeptId, managerId);
+
+        MvcResult result = mockMvc.perform(post("/api/v1/employees")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isCreated())
+                .andReturn();
+        return readData(result).get("id").asLong();
+    }
+
+    private JsonNode readData(MvcResult result) throws Exception {
+        return objectMapper.readTree(result.getResponse().getContentAsString()).get("data");
+    }
+}
