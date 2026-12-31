@@ -124,6 +124,37 @@ class ElmsWorkflowIntegrationTest {
                 .andExpect(jsonPath("$.data[0].leaveType").value("CASUAL"))
                 .andExpect(jsonPath("$.data[0].usedDays").value(1))
                 .andExpect(jsonPath("$.data[0].remainingDays").value(11));
+
+        mockMvc.perform(get("/api/v1/employees")
+                        .param("sortBy", "firstName")
+                        .param("sortDir", "desc")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/v1/employees")
+                        .param("sortBy", "nonExistentField")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Invalid sortBy")));
+
+        mockMvc.perform(get("/api/v1/employees")
+                        .param("sortDir", "sideways")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Invalid sortDir")));
+
+        mockMvc.perform(get("/v3/api-docs"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.type").value("http"))
+                .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
+                .andExpect(jsonPath("$.paths['/api/v1/auth/login']").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/employees']").exists())
+                .andExpect(jsonPath("$.paths['/api/v1/leaves/{id}/approve']").exists());
+
+        mockMvc.perform(get("/swagger-ui/index.html"))
+                .andExpect(status().isOk());
     }
 
     private String login(String email, String password) throws Exception {

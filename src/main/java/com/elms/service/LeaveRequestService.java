@@ -138,7 +138,8 @@ public class LeaveRequestService {
     @Transactional
     public LeaveRequestResponse approveLeave(Long id, CustomUserDetails principal) {
         Long managerId = requireEmployeeId(principal);
-        LeaveRequest leaveRequest = findDetailedLeave(id);
+        LeaveRequest leaveRequest = leaveRequestRepository.findDetailedByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Leave request not found with ID: " + id));
         enforceManagerApprovalAccess(leaveRequest, managerId);
 
         if (leaveRequest.getStatus() != LeaveStatus.PENDING) {

@@ -31,7 +31,7 @@ server:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:default-dev-jwt-secret-key-change-in-production-32chars}
+    secret: ${JWT_SECRET}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000}
 
 springdoc:

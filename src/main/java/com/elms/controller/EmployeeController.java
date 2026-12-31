@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.util.Set;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -34,6 +35,10 @@ import org.springframework.web.bind.annotation.RestController;
 @SecurityRequirement(name = "bearerAuth")
 @Tag(name = "Employees", description = "Employee directory and lifecycle management")
 public class EmployeeController {
+
+    private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+            "id", "employeeCode", "firstName", "lastName",
+            "designation", "joinDate", "active", "createdAt", "updatedAt");
 
     private final EmployeeService employeeService;
 
@@ -61,10 +66,20 @@ public class EmployeeController {
             @RequestParam(defaultValue = "asc") String sortDir,
             @RequestParam(required = false) Boolean active,
             @RequestParam(required = false) Long departmentId) {
-        Sort.Direction direction = "desc".equalsIgnoreCase(sortDir)
+        String normalizedSortBy = sortBy.trim();
+        if (!ALLOWED_SORT_FIELDS.contains(normalizedSortBy)) {
+            throw new IllegalArgumentException(
+                    "Invalid sortBy field '" + sortBy + "'. Allowed fields: " + ALLOWED_SORT_FIELDS);
+        }
+        String normalizedSortDir = sortDir.trim().toLowerCase();
+        if (!normalizedSortDir.equals("asc") && !normalizedSortDir.equals("desc")) {
+            throw new IllegalArgumentException(
+                    "Invalid sortDir value '" + sortDir + "'. Allowed values: asc, desc");
+        }
+        Sort.Direction direction = normalizedSortDir.equals("desc")
                 ? Sort.Direction.DESC
                 : Sort.Direction.ASC;
-        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(direction, normalizedSortBy));
         PageResponse<EmployeeResponse> employees = employeeService.getAllEmployees(active, departmentId, pageable);
         return ResponseEntity.ok(ApiResponse.ok("Employees fetched successfully", employees));
     }

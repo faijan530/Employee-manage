@@ -103,7 +103,7 @@ class LeaveRequestServiceTest {
         LeaveRequest leave = buildLeave(100L, emp, LeaveType.CASUAL, start, start.plusDays(2), LeaveStatus.PENDING);
         LeaveBalance balance = new LeaveBalance(emp, LeaveType.CASUAL, start.getYear(), 12);
 
-        when(leaveRequestRepository.findDetailedById(100L)).thenReturn(Optional.of(leave));
+        when(leaveRequestRepository.findDetailedByIdForUpdate(100L)).thenReturn(Optional.of(leave));
         when(leaveBalanceRepository.findForUpdate(20L, LeaveType.CASUAL, start.getYear()))
                 .thenReturn(Optional.of(balance));
         when(employeeRepository.findById(10L)).thenReturn(Optional.of(manager));
@@ -149,7 +149,7 @@ class LeaveRequestServiceTest {
         LocalDate start = LocalDate.now().plusDays(3);
         LeaveRequest leave = buildLeave(100L, emp, LeaveType.CASUAL, start, start, LeaveStatus.PENDING);
 
-        when(leaveRequestRepository.findDetailedById(100L)).thenReturn(Optional.of(leave));
+        when(leaveRequestRepository.findDetailedByIdForUpdate(100L)).thenReturn(Optional.of(leave));
 
         assertThatThrownBy(() -> leaveRequestService.approveLeave(100L, managerPrincipal))
                 .isInstanceOf(UnauthorizedActionException.class);
