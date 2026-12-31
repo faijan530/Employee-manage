@@ -23,7 +23,9 @@ import com.elms.repository.UserRepository;
 import com.elms.security.CustomUserDetails;
 import java.time.Year;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -100,10 +102,11 @@ public class EmployeeService {
 
     @Transactional(readOnly = true)
     public PageResponse<EmployeeResponse> getAllEmployees(
-            Boolean active, Long departmentId, Pageable pageable) {
+            Boolean active, Long departmentId, String search, Pageable pageable) {
         Pageable bounded = clampPageSize(pageable);
+        String searchPattern = toSearchPattern(search);
         return PageResponse.from(
-                employeeRepository.findAllFiltered(active, departmentId, bounded)
+                employeeRepository.findAllFiltered(active, departmentId, searchPattern, bounded)
                         .map(employeeMapper::toResponse));
     }
 
@@ -194,7 +197,42 @@ public class EmployeeService {
         if (managerRole != Role.MANAGER && managerRole != Role.ADMIN) {
             throw new BusinessRuleException("Assigned manager must hold MANAGER or ADMIN role");
         }
+        if (targetEmployeeId != null) {
+            preventCircularHierarchy(targetEmployeeId, manager);
+        }
         return manager;
+    }
+
+    private void preventCircularHierarchy(Long targetEmployeeId, Employee candidateManager) {
+        Set<Long> visited = new HashSet<>();
+        Employee current = candidateManager;
+        while (current != null) {
+            Long currentId = current.getId();
+            if (currentId == null || !visited.add(currentId)) {
+                break;
+            }
+            if (targetEmployeeId.equals(currentId)) {
+                throw new BusinessRuleException(
+                        "Circular manager hierarchy detected: employee cannot report to their own subordinate");
+            }
+            Employee next = current.getManager();
+            if (next != null && next.getId() != null) {
+                current = employeeRepository.findDetailedById(next.getId()).orElse(null);
+            } else {
+                current = null;
+            }
+        }
+    }
+
+    private String toSearchPattern(String search) {
+        if (search == null || search.isBlank()) {
+            return null;
+        }
+        String escaped = search.trim().toLowerCase()
+                .replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
+        return "%" + escaped + "%";
     }
 
     private void enforceEmployeeReadAccess(Employee target, CustomUserDetails principal) {

@@ -145,6 +145,50 @@ class EmployeeServiceTest {
         verify(employeeRepository).save(emp);
     }
 
+    @Test
+    void assignManagerRejectsDirectCircularHierarchy() {
+        Employee managerA = buildEmployee(10L, Role.MANAGER, true);
+        Employee managerB = buildEmployee(20L, Role.MANAGER, true);
+        managerB.setManager(managerA);
+
+        when(employeeRepository.findDetailedById(10L)).thenReturn(Optional.of(managerA));
+        when(employeeRepository.findDetailedById(20L)).thenReturn(Optional.of(managerB));
+
+        assertThatThrownBy(() -> employeeService.assignManager(10L, new AssignManagerRequest(20L)))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessageContaining("Circular");
+    }
+
+    @Test
+    void assignManagerRejectsIndirectCircularHierarchy() {
+        Employee managerA = buildEmployee(10L, Role.MANAGER, true);
+        Employee managerB = buildEmployee(20L, Role.MANAGER, true);
+        Employee managerC = buildEmployee(30L, Role.MANAGER, true);
+        managerB.setManager(managerA);
+        managerC.setManager(managerB);
+
+        when(employeeRepository.findDetailedById(10L)).thenReturn(Optional.of(managerA));
+        when(employeeRepository.findDetailedById(30L)).thenReturn(Optional.of(managerC));
+        when(employeeRepository.findDetailedById(20L)).thenReturn(Optional.of(managerB));
+
+        assertThatThrownBy(() -> employeeService.assignManager(10L, new AssignManagerRequest(30L)))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessageContaining("Circular");
+    }
+
+    @Test
+    void assignManagerRejectsInactiveManager() {
+        Employee emp = buildEmployee(10L, Role.EMPLOYEE, true);
+        Employee inactiveMgr = buildEmployee(20L, Role.MANAGER, false);
+
+        when(employeeRepository.findDetailedById(10L)).thenReturn(Optional.of(emp));
+        when(employeeRepository.findDetailedById(20L)).thenReturn(Optional.of(inactiveMgr));
+
+        assertThatThrownBy(() -> employeeService.assignManager(10L, new AssignManagerRequest(20L)))
+                .isInstanceOf(BusinessRuleException.class)
+                .hasMessageContaining("active");
+    }
+
     private Employee buildEmployee(Long id, Role role, boolean active) {
         User user = new User("u" + id + "@elms.com", "hash", role);
         user.setActive(active);

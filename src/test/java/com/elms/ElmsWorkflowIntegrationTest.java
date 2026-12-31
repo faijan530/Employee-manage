@@ -3,13 +3,16 @@ package com.elms;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.elms.dto.request.AssignManagerRequest;
 import com.elms.dto.request.CreateEmployeeRequest;
 import com.elms.dto.request.CreateLeaveRequest;
 import com.elms.dto.request.LoginRequest;
 import com.elms.dto.request.RejectLeaveRequest;
+import com.elms.dto.request.UpdateEmployeeRequest;
 import com.elms.entity.User;
 import com.elms.enums.LeaveType;
 import com.elms.enums.Role;
@@ -155,6 +158,77 @@ class ElmsWorkflowIntegrationTest {
 
         mockMvc.perform(get("/swagger-ui/index.html"))
                 .andExpect(status().isOk());
+
+        mockMvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.components").doesNotExist());
+
+        mockMvc.perform(post("/api/v1/employees")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{invalid-json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Malformed JSON request body"));
+
+        mockMvc.perform(get("/api/v1/employees")
+                        .param("search", "rohan." + suffix)
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.content[0].id").value(employeeId));
+
+        mockMvc.perform(get("/api/v1/employees")
+                        .param("search", "%")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.totalElements").value(0));
+
+        mockMvc.perform(get("/api/v1/employees")
+                        .param("search", "   ")
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk());
+
+        UpdateEmployeeRequest updateReq = new UpdateEmployeeRequest(
+                "Rohan", "Updated", "8888877777", "Senior Dev", Role.EMPLOYEE, engineeringDeptId, managerId);
+        mockMvc.perform(put("/api/v1/employees/{id}", employeeId)
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updateReq)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.lastName").value("Updated"))
+                .andExpect(jsonPath("$.data.designation").value("Senior Dev"));
+
+        Long manager2Id = createEmployee(
+                adminToken, "MG2-" + suffix, "mgr2." + suffix + "@elms.com", Role.MANAGER, managerId);
+        String manager2Token = login("mgr2." + suffix + "@elms.com", "password123");
+
+        mockMvc.perform(patch("/api/v1/employees/{id}/manager", managerId)
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new AssignManagerRequest(manager2Id))))
+                .andExpect(status().isConflict());
+
+        mockMvc.perform(patch("/api/v1/leaves/{id}/reject", leaveId)
+                        .header("Authorization", "Bearer " + manager2Token)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new RejectLeaveRequest("Not my report"))))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(patch("/api/v1/employees/{id}/manager", employeeId)
+                        .header("Authorization", "Bearer " + adminToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new AssignManagerRequest(manager2Id))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.managerId").value(manager2Id));
+
+        mockMvc.perform(patch("/api/v1/employees/{id}/deactivate", employeeId)
+                        .header("Authorization", "Bearer " + adminToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.active").value(false));
+
+        mockMvc.perform(get("/api/v1/employees/me")
+                        .header("Authorization", "Bearer " + employeeToken))
+                .andExpect(status().isUnauthorized());
     }
 
     private String login(String email, String password) throws Exception {

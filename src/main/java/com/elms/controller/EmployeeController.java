@@ -65,7 +65,8 @@ public class EmployeeController {
             @RequestParam(defaultValue = "id") String sortBy,
             @RequestParam(defaultValue = "asc") String sortDir,
             @RequestParam(required = false) Boolean active,
-            @RequestParam(required = false) Long departmentId) {
+            @RequestParam(required = false) Long departmentId,
+            @RequestParam(required = false) String search) {
         String normalizedSortBy = sortBy.trim();
         if (!ALLOWED_SORT_FIELDS.contains(normalizedSortBy)) {
             throw new IllegalArgumentException(
@@ -80,7 +81,8 @@ public class EmployeeController {
                 ? Sort.Direction.DESC
                 : Sort.Direction.ASC;
         Pageable pageable = PageRequest.of(page, size, Sort.by(direction, normalizedSortBy));
-        PageResponse<EmployeeResponse> employees = employeeService.getAllEmployees(active, departmentId, pageable);
+        PageResponse<EmployeeResponse> employees =
+                employeeService.getAllEmployees(active, departmentId, search, pageable);
         return ResponseEntity.ok(ApiResponse.ok("Employees fetched successfully", employees));
     }
 

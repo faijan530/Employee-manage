@@ -24,10 +24,19 @@ public interface EmployeeRepository extends JpaRepository<Employee, Long> {
             SELECT e FROM Employee e
             WHERE (:active IS NULL OR e.active = :active)
               AND (:departmentId IS NULL OR e.department.id = :departmentId)
+              AND (
+                :searchPattern IS NULL
+                OR LOWER(e.firstName) LIKE :searchPattern ESCAPE '\\'
+                OR LOWER(e.lastName) LIKE :searchPattern ESCAPE '\\'
+                OR LOWER(CONCAT(e.firstName, ' ', e.lastName)) LIKE :searchPattern ESCAPE '\\'
+                OR LOWER(e.user.email) LIKE :searchPattern ESCAPE '\\'
+                OR LOWER(e.employeeCode) LIKE :searchPattern ESCAPE '\\'
+              )
             """)
     Page<Employee> findAllFiltered(
             @Param("active") Boolean active,
             @Param("departmentId") Long departmentId,
+            @Param("searchPattern") String searchPattern,
             Pageable pageable);
 
     @EntityGraph(attributePaths = {"user", "department", "manager"})
