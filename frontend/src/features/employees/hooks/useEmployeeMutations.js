@@ -20,7 +20,10 @@ export function useEmployeeMutations() {
 
   return {
     isSubmitting,
-    createEmployee: useCallback((payload) => runMutation(() => createEmployee(payload)), [runMutation]),
+    createEmployee: useCallback(
+      (payload, idempotencyKey) => runMutation(() => createEmployee(payload, idempotencyKey)),
+      [runMutation]
+    ),
     updateEmployee: useCallback((id, payload) => runMutation(() => updateEmployee(id, payload)), [runMutation]),
     assignManager: useCallback((id, managerId) => runMutation(() => assignManager(id, managerId)), [runMutation]),
     deactivateEmployee: useCallback((id) => runMutation(() => deactivateEmployee(id)), [runMutation]),

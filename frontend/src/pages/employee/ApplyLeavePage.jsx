@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import Button from '@/components/common/Button';
@@ -25,6 +25,7 @@ function ApplyLeavePage() {
   const { balances } = useMyLeaveBalances(new Date().getFullYear());
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState('');
+  const idempotencyKeyRef = useRef(crypto.randomUUID());
 
   const historyRoute =
     role === ROLES.MANAGER ? ROUTES.MANAGER_LEAVE_HISTORY : ROUTES.EMPLOYEE_LEAVE_HISTORY;
@@ -55,12 +56,16 @@ function ApplyLeavePage() {
     setFormError('');
     setSubmitting(true);
     try {
-      await createLeave({
-        leaveType: values.leaveType,
-        startDate: values.startDate,
-        endDate: values.endDate,
-        reason: values.reason.trim(),
-      });
+      await createLeave(
+        {
+          leaveType: values.leaveType,
+          startDate: values.startDate,
+          endDate: values.endDate,
+          reason: values.reason.trim(),
+        },
+        idempotencyKeyRef.current
+      );
+      idempotencyKeyRef.current = crypto.randomUUID();
       notify.success('Leave request submitted successfully');
       navigate(historyRoute, { replace: true });
     } catch (error) {

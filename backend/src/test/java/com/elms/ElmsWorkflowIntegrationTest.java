@@ -236,6 +236,50 @@ class ElmsWorkflowIntegrationTest {
         mockMvc.perform(get("/api/v1/employees/me")
                         .header("Authorization", "Bearer " + employeeToken))
                 .andExpect(status().isUnauthorized());
+
+        String empIdemKey = "emp-idem-" + suffix;
+        CreateEmployeeRequest idemEmpReq = new CreateEmployeeRequest(
+                "IDM-" + suffix, "Idem", "User", "idem." + suffix + "@elms.com",
+                "password123", "9999999999", "Dev", LocalDate.now(), Role.EMPLOYEE, engineeringDeptId, managerId);
+        MvcResult firstEmp = mockMvc.perform(post("/api/v1/employees")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .header("Idempotency-Key", empIdemKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(idemEmpReq)))
+                .andExpect(status().isCreated())
+                .andReturn();
+        Long firstEmpId = readData(firstEmp).get("id").asLong();
+
+        mockMvc.perform(post("/api/v1/employees")
+                        .header("Authorization", "Bearer " + adminToken)
+                        .header("Idempotency-Key", empIdemKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(idemEmpReq)))
+                .andExpect(status().isCreated())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                        .string("Idempotent-Replay", "true"))
+                .andExpect(jsonPath("$.data.id").value(firstEmpId));
+
+        String idemEmpToken = login("idem." + suffix + "@elms.com", "password123");
+        String leaveIdemKey = "leave-idem-" + suffix;
+        MvcResult firstLeave = mockMvc.perform(post("/api/v1/leaves")
+                        .header("Authorization", "Bearer " + idemEmpToken)
+                        .header("Idempotency-Key", leaveIdemKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(leaveReq)))
+                .andExpect(status().isCreated())
+                .andReturn();
+        Long firstLeaveId = readData(firstLeave).get("id").asLong();
+
+        mockMvc.perform(post("/api/v1/leaves")
+                        .header("Authorization", "Bearer " + idemEmpToken)
+                        .header("Idempotency-Key", leaveIdemKey)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(leaveReq)))
+                .andExpect(status().isCreated())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                        .string("Idempotent-Replay", "true"))
+                .andExpect(jsonPath("$.data.id").value(firstLeaveId));
     }
 
     private String login(String email, String password) throws Exception {

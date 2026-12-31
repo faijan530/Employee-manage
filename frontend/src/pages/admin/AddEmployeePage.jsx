@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/constants/routes';
 import { useDepartments } from '@/features/departments/hooks/useDepartments';
@@ -13,6 +13,7 @@ function AddEmployeePage() {
   const { createEmployee, isSubmitting } = useEmployeeMutations();
   const [managers, setManagers] = useState([]);
   const [formError, setFormError] = useState('');
+  const idempotencyKeyRef = useRef(crypto.randomUUID());
 
   useEffect(() => {
     const controller = new AbortController();
@@ -25,7 +26,8 @@ function AddEmployeePage() {
   const handleSubmit = async (payload) => {
     setFormError('');
     try {
-      const created = await createEmployee(payload);
+      const created = await createEmployee(payload, idempotencyKeyRef.current);
+      idempotencyKeyRef.current = crypto.randomUUID();
       notify.success('Employee created successfully');
       navigate(`/admin/employees/${created.id}`, { replace: true });
     } catch (error) {

@@ -1,7 +1,9 @@
 @reference "../base/variables.css";
 
 .elms-card {
-  @apply rounded-xl border border-border bg-card-bg;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card-bg);
   box-shadow: var(--shadow-card);
 }
 
@@ -30,5 +32,5 @@
 }
 
 .elms-card__footer {
-  @apply border-t border-border px-5 py-3.5 bg-page-bg/60 rounded-b-xl;
+  @apply border-t border-border px-5 py-3.5 bg-slate-50/70 rounded-b-[14px];
 }

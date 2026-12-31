@@ -20,8 +20,9 @@ export function getMyLeavesRequest(params = {}, signal = undefined) {
   return api.get('/leaves/me', { params, signal });
 }
 
-export function submitLeaveRequest(payload) {
-  return api.post('/leaves', payload);
+export function submitLeaveRequest(payload, idempotencyKey = undefined) {
+  const headers = idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined;
+  return api.post('/leaves', payload, { headers });
 }
 
 export function cancelLeaveRequest(id) {

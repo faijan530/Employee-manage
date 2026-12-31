@@ -8,8 +8,9 @@ export function getEmployeeByIdRequest(id, signal = undefined) {
   return api.get(`/employees/${id}`, { signal });
 }
 
-export function createEmployeeRequest(payload) {
-  return api.post('/employees', payload);
+export function createEmployeeRequest(payload, idempotencyKey = undefined) {
+  const headers = idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : undefined;
+  return api.post('/employees', payload, { headers });
 }
 
 export function updateEmployeeRequest(id, payload) {

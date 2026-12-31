@@ -1,16 +1,20 @@
 @reference "../base/variables.css";
 
 .mobile-sidebar-backdrop {
-  @apply fixed inset-0 z-40 bg-sidebar-bg/60 lg:hidden;
+  @apply fixed inset-0 z-40 lg:hidden;
+  background-color: rgb(15 23 42 / 0.65);
+  backdrop-filter: blur(2px);
 }
 
 .mobile-sidebar {
-  @apply fixed inset-y-0 left-0 z-50 flex w-[260px] max-w-[85vw] flex-col bg-sidebar-bg text-white shadow-xl lg:hidden;
+  @apply fixed inset-y-0 left-0 z-50 flex w-[260px] max-w-[85vw] flex-col text-white shadow-2xl lg:hidden;
+  background: linear-gradient(180deg, var(--color-sidebar-bg) 0%, var(--color-sidebar-bg-deep) 100%);
 }
 
 .mobile-sidebar__header {
-  @apply flex items-center justify-between px-4 border-b border-slate-800 shrink-0;
+  @apply flex items-center justify-between px-4 shrink-0;
   height: var(--header-height);
+  border-bottom: 1px solid rgb(148 163 184 / 0.14);
 }
 
 .mobile-sidebar__brand {
@@ -18,19 +22,27 @@
 }
 
 .mobile-sidebar__logo {
-  @apply flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white;
+  @apply flex h-9 w-9 items-center justify-center rounded-xl text-white;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
 }
 
 .mobile-sidebar__title {
-  @apply text-sm font-semibold text-white leading-tight;
+  @apply text-sm font-bold text-white leading-tight;
 }
 
 .mobile-sidebar__sub {
-  @apply text-[11px] text-slate-400 leading-tight;
+  @apply text-[11px] leading-tight;
+  color: #cbd5e1;
 }
 
 .mobile-sidebar__close {
-  @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-sidebar-text hover:bg-sidebar-hover hover:text-white cursor-pointer;
+  @apply inline-flex h-8 w-8 items-center justify-center rounded-lg cursor-pointer transition-colors;
+  color: #cbd5e1;
+}
+
+.mobile-sidebar__close:hover {
+  background-color: var(--color-sidebar-hover);
+  color: #ffffff;
 }
 
 .mobile-sidebar__nav {
@@ -38,7 +50,8 @@
 }
 
 .mobile-sidebar__footer {
-  @apply flex flex-col gap-3 border-t border-slate-800 p-3 shrink-0;
+  @apply flex flex-col gap-3 p-3 shrink-0;
+  border-top: 1px solid rgb(148 163 184 / 0.14);
 }
 
 .mobile-sidebar__user {
@@ -50,13 +63,20 @@
 }
 
 .mobile-sidebar__user-name {
-  @apply truncate text-sm font-medium text-white;
+  @apply truncate text-sm font-semibold text-white;
 }
 
 .mobile-sidebar__user-role {
-  @apply text-xs text-slate-400;
+  @apply text-xs;
+  color: #94a3b8;
 }
 
 .mobile-sidebar__logout {
-  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-text hover:bg-danger/15 hover:text-red-300 transition-colors cursor-pointer;
+  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors cursor-pointer;
+  color: #e2e8f0;
+}
+
+.mobile-sidebar__logout:hover {
+  background-color: rgb(220 38 38 / 0.2);
+  color: #fecaca;
 }

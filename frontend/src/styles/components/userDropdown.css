@@ -5,7 +5,11 @@
 }
 
 .user-dropdown__trigger {
-  @apply flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-page-bg cursor-pointer;
+  @apply flex items-center gap-2.5 rounded-xl border border-transparent px-2.5 py-1.5 text-left transition-all cursor-pointer;
+}
+
+.user-dropdown__trigger:hover {
+  @apply border-border bg-page-bg;
 }
 
 .user-dropdown__info {
@@ -13,11 +17,11 @@
 }
 
 .user-dropdown__name {
-  @apply truncate max-w-[140px] text-sm font-medium text-text-primary leading-tight;
+  @apply truncate max-w-[150px] text-sm font-semibold text-text-primary leading-tight;
 }
 
 .user-dropdown__role {
-  @apply text-xs text-text-secondary leading-tight;
+  @apply text-[11px] font-medium text-text-secondary leading-tight;
 }
 
 .user-dropdown__chevron {
@@ -29,7 +33,8 @@
 }
 
 .user-dropdown__menu {
-  @apply absolute right-0 mt-2 w-60 rounded-xl border border-border bg-card-bg p-1.5 shadow-lg z-40;
+  @apply absolute right-0 mt-2 w-60 rounded-xl border border-border bg-card-bg p-1.5 z-40;
+  box-shadow: 0 12px 28px -6px rgb(15 23 42 / 0.14), 0 4px 10px -2px rgb(15 23 42 / 0.06);
 }
 
 .user-dropdown__header {
@@ -49,9 +54,9 @@
 }
 
 .user-dropdown__item {
-  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-text-primary hover:bg-page-bg transition-colors cursor-pointer;
+  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-text-primary hover:bg-page-bg transition-colors cursor-pointer;
 }
 
 .user-dropdown__item--danger {
-  @apply text-danger hover:bg-danger-bg/60;
+  @apply text-danger hover:bg-danger-bg/70;
 }

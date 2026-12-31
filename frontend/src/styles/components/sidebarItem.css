@@ -1,16 +1,25 @@
 @reference "../base/variables.css";
 
 .sidebar-item {
-  @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-text no-underline transition-colors whitespace-nowrap;
+  @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium no-underline transition-all whitespace-nowrap;
+  color: #cbd5e1;
   transition-duration: var(--transition-fast);
 }
 
 .sidebar-item:hover {
-  @apply bg-sidebar-hover text-white;
+  background-color: var(--color-sidebar-hover);
+  color: #ffffff;
 }
 
 .sidebar-item--active {
-  @apply bg-primary text-white hover:bg-primary-hover;
+  background: linear-gradient(90deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: var(--shadow-active-nav);
+}
+
+.sidebar-item--active:hover {
+  background: linear-gradient(90deg, #1d4ed8 0%, #1e40af 100%);
+  color: #ffffff;
 }
 
 .sidebar-item--collapsed {

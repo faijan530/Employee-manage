@@ -2,9 +2,9 @@
 
 .sidebar {
   display: none;
-  background-color: var(--color-sidebar-bg);
+  background: linear-gradient(180deg, var(--color-sidebar-bg) 0%, var(--color-sidebar-bg-deep) 100%);
   color: #ffffff;
-  border-right: 1px solid #1e293b;
+  border-right: 1px solid var(--color-sidebar-border);
   min-width: 0;
   overflow: hidden;
 }
@@ -26,8 +26,9 @@
 }
 
 .sidebar__brand {
-  @apply flex items-center gap-3 px-4 border-b border-slate-800 shrink-0;
+  @apply flex items-center gap-3 px-4 shrink-0;
   height: var(--header-height);
+  border-bottom: 1px solid rgb(148 163 184 / 0.14);
 }
 
 .sidebar__brand--collapsed {
@@ -35,7 +36,9 @@
 }
 
 .sidebar__logo {
-  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-white;
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgb(37 99 235 / 0.4);
 }
 
 .sidebar__brand-text {
@@ -43,11 +46,12 @@
 }
 
 .sidebar__brand-name {
-  @apply text-sm font-semibold tracking-tight text-white leading-tight;
+  @apply text-sm font-bold tracking-wide text-white leading-tight;
 }
 
 .sidebar__brand-sub {
-  @apply truncate text-[11px] text-slate-400 leading-tight;
+  @apply truncate text-[11px] leading-tight;
+  color: #cbd5e1;
 }
 
 .sidebar__nav {
@@ -55,15 +59,23 @@
 }
 
 .sidebar__toggle-row {
-  @apply px-3 py-2 border-t border-slate-800 shrink-0;
+  @apply px-3 py-2 shrink-0;
+  border-top: 1px solid rgb(148 163 184 / 0.14);
 }
 
 .sidebar__toggle-btn {
-  @apply flex w-full items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-sidebar-text hover:bg-sidebar-hover hover:text-white transition-colors cursor-pointer;
+  @apply flex w-full items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors cursor-pointer;
+  color: #cbd5e1;
+}
+
+.sidebar__toggle-btn:hover {
+  background-color: var(--color-sidebar-hover);
+  color: #ffffff;
 }
 
 .sidebar__footer {
-  @apply flex flex-col gap-3 border-t border-slate-800 p-3 shrink-0;
+  @apply flex flex-col gap-3 p-3 shrink-0;
+  border-top: 1px solid rgb(148 163 184 / 0.14);
 }
 
 .sidebar__user {
@@ -79,15 +91,22 @@
 }
 
 .sidebar__user-name {
-  @apply truncate text-sm font-medium text-white;
+  @apply truncate text-sm font-semibold text-white;
 }
 
 .sidebar__user-role {
-  @apply text-xs text-slate-400;
+  @apply text-xs;
+  color: #94a3b8;
 }
 
 .sidebar__logout {
-  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-text hover:bg-danger/15 hover:text-red-300 transition-colors cursor-pointer;
+  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors cursor-pointer;
+  color: #e2e8f0;
+}
+
+.sidebar__logout:hover {
+  background-color: rgb(220 38 38 / 0.2);
+  color: #fecaca;
 }
 
 .sidebar__logout--collapsed {

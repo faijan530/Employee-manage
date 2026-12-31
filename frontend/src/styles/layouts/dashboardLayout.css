@@ -6,7 +6,7 @@
   grid-template-columns: minmax(0, 1fr);
   min-height: 100dvh;
   width: 100%;
-  background-color: var(--color-page-bg);
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
 }
 
 @media (min-width: 1024px) {
@@ -25,6 +25,16 @@
 }
 
 .dashboard-layout__content {
-  @apply flex-1 w-full min-w-0 p-4 sm:p-6;
+  @apply flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-7;
+  max-width: 1440px;
+  margin-inline: auto;
   box-sizing: border-box;
+}
+
+.app-footer {
+  @apply mt-auto flex flex-col gap-1 border-t border-border bg-card-bg/80 px-4 py-3.5 text-xs text-text-secondary sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-7;
+}
+
+.app-footer__brand {
+  @apply font-medium text-text-primary;
 }

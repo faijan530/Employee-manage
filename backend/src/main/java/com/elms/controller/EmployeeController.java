@@ -8,6 +8,7 @@ import com.elms.dto.response.EmployeeResponse;
 import com.elms.dto.response.PageResponse;
 import com.elms.security.CustomUserDetails;
 import com.elms.service.EmployeeService;
+import com.elms.service.IdempotencyService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -26,6 +27,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -41,19 +43,26 @@ public class EmployeeController {
             "designation", "joinDate", "active", "createdAt", "updatedAt");
 
     private final EmployeeService employeeService;
+    private final IdempotencyService idempotencyService;
 
-    public EmployeeController(EmployeeService employeeService) {
+    public EmployeeController(EmployeeService employeeService, IdempotencyService idempotencyService) {
         this.employeeService = employeeService;
+        this.idempotencyService = idempotencyService;
     }
 
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Create a new employee with initial leave balances")
-    public ResponseEntity<ApiResponse<EmployeeResponse>> createEmployee(
-            @Valid @RequestBody CreateEmployeeRequest request) {
-        EmployeeResponse created = employeeService.createEmployee(request);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.ok("Employee created successfully", created));
+    public ResponseEntity<?> createEmployee(
+            @Valid @RequestBody CreateEmployeeRequest request,
+            @AuthenticationPrincipal CustomUserDetails principal,
+            @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey) {
+        return idempotencyService.execute(
+                idempotencyKey,
+                principal.getUserId(),
+                "/api/v1/employees",
+                HttpStatus.CREATED,
+                () -> ApiResponse.ok("Employee created successfully", employeeService.createEmployee(request)));
     }
 
     @GetMapping

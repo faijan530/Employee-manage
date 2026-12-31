@@ -1,7 +1,10 @@
 @reference "../base/variables.css";
 
 .elms-table-container {
-  @apply w-full overflow-x-auto rounded-xl border border-border bg-card-bg;
+  @apply w-full overflow-x-auto;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card-bg);
   box-shadow: var(--shadow-card);
 }
 
@@ -10,19 +13,19 @@
 }
 
 .elms-table__head {
-  @apply bg-page-bg border-b border-border;
+  @apply bg-slate-50 border-b border-border;
 }
 
 .elms-table__th {
-  @apply px-4 py-3 text-xs font-semibold uppercase tracking-wide text-text-secondary whitespace-nowrap;
+  @apply px-4 py-3.5 text-[11px] font-semibold uppercase tracking-wider text-slate-600 whitespace-nowrap;
 }
 
 .elms-table__sort-btn {
-  @apply inline-flex items-center gap-1.5 uppercase tracking-wide text-text-secondary hover:text-text-primary cursor-pointer;
+  @apply inline-flex items-center gap-1.5 uppercase tracking-wider text-slate-600 hover:text-text-primary cursor-pointer transition-colors;
 }
 
 .elms-table__row {
-  @apply border-b border-border last:border-b-0 transition-colors hover:bg-page-bg/70;
+  @apply border-b border-border/80 last:border-b-0 transition-colors hover:bg-blue-50/40;
 }
 
 .elms-table__row--clickable {
@@ -30,7 +33,7 @@
 }
 
 .elms-table__td {
-  @apply px-4 py-3 text-text-primary whitespace-nowrap;
+  @apply px-4 py-3.5 text-text-primary whitespace-nowrap;
 }
 
 .elms-table__skeleton {

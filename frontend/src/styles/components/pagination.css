@@ -1,7 +1,11 @@
 @reference "../base/variables.css";
 
 .elms-pagination {
-  @apply flex flex-col gap-3 rounded-xl border border-border bg-card-bg px-4 py-3 sm:flex-row sm:items-center sm:justify-between;
+  @apply flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card-bg);
+  box-shadow: var(--shadow-card);
 }
 
 .elms-pagination__info {
@@ -13,7 +17,7 @@
 }
 
 .elms-pagination__select {
-  @apply rounded-md border border-border-strong bg-card-bg px-2 py-1 text-xs text-text-primary cursor-pointer;
+  @apply rounded-md border border-border-strong bg-card-bg px-2 py-1 text-xs font-medium text-text-primary cursor-pointer;
 }
 
 .elms-pagination__controls {
@@ -21,7 +25,7 @@
 }
 
 .elms-pagination__btn {
-  @apply inline-flex h-8 min-w-8 items-center justify-center rounded-md border border-border bg-card-bg px-2 text-xs font-medium text-text-primary transition-colors hover:bg-page-bg cursor-pointer;
+  @apply inline-flex h-8 min-w-8 items-center justify-center rounded-lg border border-border bg-card-bg px-2 text-xs font-medium text-text-primary transition-colors hover:bg-page-bg cursor-pointer;
 }
 
 .elms-pagination__btn:disabled {

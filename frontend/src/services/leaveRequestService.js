@@ -44,8 +44,8 @@ export async function fetchMyLeaves(params = {}, signal = undefined) {
   return response.data?.data;
 }
 
-export async function createLeave(payload) {
-  const response = await submitLeaveRequest(payload);
+export async function createLeave(payload, idempotencyKey = undefined) {
+  const response = await submitLeaveRequest(payload, idempotencyKey);
   return response.data?.data;
 }
 

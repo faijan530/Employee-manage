@@ -30,7 +30,7 @@
 }
 
 .elms-btn--outline {
-  @apply border border-border-strong bg-card-bg text-text-primary hover:bg-page-bg;
+  @apply border border-border-strong bg-card-bg text-text-primary hover:bg-page-bg hover:border-slate-400;
 }
 
 .elms-btn--danger {
@@ -42,7 +42,7 @@
 }
 
 .elms-btn--ghost {
-  @apply bg-transparent text-text-secondary hover:bg-border/60 hover:text-text-primary;
+  @apply bg-transparent text-slate-700 hover:bg-border/70 hover:text-text-primary;
 }
 
 .elms-btn--full {

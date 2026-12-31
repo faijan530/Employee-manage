@@ -79,6 +79,13 @@ function DashboardLayout() {
         <main className="dashboard-layout__content">
           <Outlet />
         </main>
+
+        <footer className="app-footer">
+          <span>
+            <strong className="app-footer__brand">ELMS</strong> — Employee &amp; Leave Management System
+          </span>
+          <span>© {new Date().getFullYear()} · v1.0</span>
+        </footer>
       </div>
 
       <ConfirmDialog

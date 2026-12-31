@@ -28,8 +28,8 @@ export async function fetchEmployeeById(id, signal = undefined) {
   return response.data?.data;
 }
 
-export async function createEmployee(payload) {
-  const response = await createEmployeeRequest(payload);
+export async function createEmployee(payload, idempotencyKey = undefined) {
+  const response = await createEmployeeRequest(payload, idempotencyKey);
   return response.data?.data;
 }
 

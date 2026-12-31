@@ -1,8 +1,11 @@
 @reference "../base/variables.css";
 
 .app-header {
-  @apply sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-border bg-card-bg px-4 sm:px-6 min-w-0;
+  @apply sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-border px-4 sm:px-6 lg:px-7 min-w-0;
   min-height: var(--header-height);
+  background-color: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
 }
 
 .app-header__left {
@@ -10,7 +13,7 @@
 }
 
 .app-header__menu-btn {
-  @apply inline-flex lg:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-text-primary hover:bg-page-bg cursor-pointer;
+  @apply inline-flex lg:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-strong bg-card-bg text-text-primary hover:bg-page-bg cursor-pointer;
 }
 
 .app-header__heading {
@@ -18,7 +21,7 @@
 }
 
 .app-header__title {
-  @apply truncate text-lg font-semibold text-text-primary leading-tight;
+  @apply truncate text-xl font-bold tracking-tight text-text-primary leading-tight;
 }
 
 .app-header__right {
