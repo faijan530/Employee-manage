@@ -1,0 +1,25 @@
+@reference "../base/variables.css";
+
+.setup-page {
+  @apply min-h-screen flex items-center justify-center bg-page-bg px-4;
+}
+
+.setup-card {
+  @apply w-full max-w-md rounded-xl border border-border bg-card-bg p-8 text-center shadow-sm;
+}
+
+.setup-badge {
+  @apply inline-block rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold tracking-wide text-primary;
+}
+
+.setup-title {
+  @apply mt-4 text-2xl font-semibold text-text-primary;
+}
+
+.setup-subtitle {
+  @apply mt-2 text-sm text-text-secondary;
+}
+
+.setup-status {
+  @apply mt-6 inline-flex items-center gap-2 rounded-lg bg-success-bg px-4 py-2 text-sm font-medium text-success;
+}
