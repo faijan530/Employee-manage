@@ -279,24 +279,36 @@ JaCoCo generates coverage reports at `target/site/jacoco/index.html` and `target
 
 ## Deployment (Render + Neon PostgreSQL)
 
-1. **Create a Neon PostgreSQL database:**
-   - Sign up at Neon, create a project & database, and note the JDBC connection string (`jdbc:postgresql://<host>/<db>?sslmode=require`), username, and password.
-2. **Push this repo to GitHub** (ensure `.env` is NOT committed).
-3. **Create a Render Web Service:**
-   - Connect your GitHub repository.
-   - Runtime: **Docker** (uses the included multi-stage `Dockerfile`).
-   - Health Check Path: `/actuator/health`.
-4. **Configure Environment Variables on Render:**
+Both backend and frontend deploy from this GitHub repository on **Render**:
+
+### Backend — Render Web Service (Docker)
+1. **Create a Neon PostgreSQL database** and copy its JDBC URL (`jdbc:postgresql://<host>/<db>?sslmode=require`), username, and password.
+2. **Create a Render Web Service** connected to `https://github.com/faijan530/Employee-manage.git`:
+   - **Root Directory:** `backend`
+   - **Runtime:** `Docker`
+   - **Dockerfile Path:** `./Dockerfile`
+   - **Health Check Path:** `/actuator/health`
+3. **Environment Variables:**
    - `SPRING_PROFILES_ACTIVE=prod`
    - `DB_URL=jdbc:postgresql://<neon-host>/<db>?sslmode=require`
    - `DB_USERNAME=<neon-user>`
    - `DB_PASSWORD=<neon-password>`
    - `JWT_SECRET=<random-secret-at-least-32-chars>`
-   - `CORS_ALLOWED_ORIGINS=https://your-frontend.example.com`
-5. **Deploy & verify:**
-   - Check `https://<your-render-url>/actuator/health` → `{"status":"UP"}`.
-   - Open `https://<your-render-url>/swagger-ui.html`.
-   - Verify Flyway applied `V1` and `V2` in the Render startup logs.
+   - `CORS_ALLOWED_ORIGINS=https://<your-frontend>.onrender.com`
+4. Verify `https://<your-backend>.onrender.com/actuator/health` returns `{"status":"UP"}` and `/swagger-ui.html` loads.
+
+### Frontend — Render Static Site
+1. **Create a Render Static Site** connected to the same repository:
+   - **Root Directory:** `frontend`
+   - **Build Command:** `npm ci && npm run build`
+   - **Publish Directory:** `dist`
+2. **Environment Variable:**
+   - `VITE_API_BASE_URL=https://<your-backend>.onrender.com/api/v1`
+   - `VITE_APP_NAME=ELMS`
+3. **SPA Rewrite Rule (Redirects/Rewrites):**
+   - **Source:** `/*`
+   - **Destination:** `/index.html`
+   - **Action:** `Rewrite`
 
 ## Future Improvements
 
