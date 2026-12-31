@@ -62,8 +62,8 @@ public class LeaveRequestController {
     }
 
     @GetMapping("/team/pending")
-    @PreAuthorize("hasRole('MANAGER')")
-    @Operation(summary = "List pending leave requests for the manager's direct reports")
+    @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
+    @Operation(summary = "List pending leave requests for the manager's or admin's direct reports")
     public ResponseEntity<ApiResponse<PageResponse<LeaveRequestResponse>>> getPendingTeamLeaves(
             @AuthenticationPrincipal CustomUserDetails principal,
             @RequestParam(defaultValue = "0") int page,
@@ -92,7 +92,7 @@ public class LeaveRequestController {
     }
 
     @PatchMapping("/{id}/approve")
-    @PreAuthorize("hasRole('MANAGER')")
+    @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
     @Operation(summary = "Approve a pending team leave request")
     public ResponseEntity<ApiResponse<LeaveRequestResponse>> approveLeave(
             @PathVariable Long id,
@@ -102,7 +102,7 @@ public class LeaveRequestController {
     }
 
     @PatchMapping("/{id}/reject")
-    @PreAuthorize("hasRole('MANAGER')")
+    @PreAuthorize("hasAnyRole('MANAGER', 'ADMIN')")
     @Operation(summary = "Reject a pending team leave request with a reason")
     public ResponseEntity<ApiResponse<LeaveRequestResponse>> rejectLeave(
             @PathVariable Long id,

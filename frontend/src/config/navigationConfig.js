@@ -16,6 +16,7 @@ export const NAVIGATION_ITEMS = [
   { id: 'admin-dashboard', label: 'Dashboard', icon: LayoutDashboard, path: ROUTES.ADMIN_DASHBOARD, allowedRoles: [ROLES.ADMIN] },
   { id: 'admin-employees', label: 'Employees', icon: Users, path: ROUTES.ADMIN_EMPLOYEES, allowedRoles: [ROLES.ADMIN] },
   { id: 'admin-departments', label: 'Departments', icon: Building2, path: ROUTES.ADMIN_DEPARTMENTS, allowedRoles: [ROLES.ADMIN] },
+  { id: 'admin-leave-approvals', label: 'Leave Approvals', icon: CheckSquare, path: ROUTES.ADMIN_LEAVE_APPROVALS, allowedRoles: [ROLES.ADMIN] },
   { id: 'admin-leave-balances', label: 'Leave Balances', icon: Wallet, path: ROUTES.ADMIN_LEAVE_BALANCES, allowedRoles: [ROLES.ADMIN] },
   { id: 'admin-profile', label: 'My Profile', icon: UserCircle, path: ROUTES.ADMIN_PROFILE, allowedRoles: [ROLES.ADMIN] },
 

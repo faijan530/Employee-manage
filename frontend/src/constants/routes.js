@@ -11,6 +11,7 @@ export const ROUTES = {
   ADMIN_EMPLOYEE_DETAIL: '/admin/employees/:id',
   ADMIN_EMPLOYEE_EDIT: '/admin/employees/:id/edit',
   ADMIN_DEPARTMENTS: '/admin/departments',
+  ADMIN_LEAVE_APPROVALS: '/admin/leave-approvals',
   ADMIN_LEAVE_BALANCES: '/admin/leave-balances',
   ADMIN_PROFILE: '/admin/profile',
 
