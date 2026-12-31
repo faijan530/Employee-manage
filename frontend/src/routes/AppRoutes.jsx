@@ -18,6 +18,8 @@ import EmployeeDashboard from '@/pages/employee/EmployeeDashboard';
 import ForbiddenPage from '@/pages/errors/ForbiddenPage';
 import NotFoundPage from '@/pages/errors/NotFoundPage';
 import ManagerDashboard from '@/pages/manager/ManagerDashboard';
+import PendingApprovalsPage from '@/pages/manager/PendingApprovalsPage';
+import TeamPage from '@/pages/manager/TeamPage';
 import ProtectedRoute from '@/routes/ProtectedRoute';
 import PublicRoute from '@/routes/PublicRoute';
 import RoleBasedRoute from '@/routes/RoleBasedRoute';
@@ -57,8 +59,8 @@ function AppRoutes() {
           {/* Manager routes */}
           <Route element={<RoleBasedRoute allowedRoles={[ROLES.MANAGER]} />}>
             <Route path={ROUTES.MANAGER_DASHBOARD} element={<ManagerDashboard />} />
-            <Route path={ROUTES.MANAGER_TEAM} element={<ModulePlaceholderPage title="My Team" />} />
-            <Route path={ROUTES.MANAGER_LEAVE_APPROVALS} element={<ModulePlaceholderPage title="Leave Approvals" />} />
+            <Route path={ROUTES.MANAGER_TEAM} element={<TeamPage />} />
+            <Route path={ROUTES.MANAGER_LEAVE_APPROVALS} element={<PendingApprovalsPage />} />
             <Route path={ROUTES.MANAGER_LEAVE_BALANCE} element={<ModulePlaceholderPage title="My Leave Balance" />} />
             <Route path={ROUTES.MANAGER_APPLY_LEAVE} element={<ModulePlaceholderPage title="Apply Leave" />} />
             <Route path={ROUTES.MANAGER_LEAVE_HISTORY} element={<ModulePlaceholderPage title="Leave History" />} />
