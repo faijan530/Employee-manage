@@ -1,0 +1,9 @@
+@reference "../base/variables.css";
+
+.admin-dashboard {
+  @apply flex flex-col gap-6;
+}
+
+.admin-dashboard__actions {
+  @apply flex flex-wrap items-center gap-3;
+}

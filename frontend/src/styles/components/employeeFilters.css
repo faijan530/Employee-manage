@@ -1,0 +1,17 @@
+@reference "../base/variables.css";
+
+.employee-filters {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-card-bg p-4 lg:flex-row lg:items-center lg:justify-between;
+}
+
+.employee-filters__controls {
+  @apply flex flex-1 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center;
+}
+
+.employee-filters__select {
+  @apply w-full sm:w-44;
+}
+
+.employee-filters__actions {
+  @apply flex items-center gap-2 shrink-0;
+}

@@ -5,7 +5,13 @@ import { ROLES } from '@/constants/roles';
 import { getHomeRouteForRole, ROUTES } from '@/constants/routes';
 import { useAuth } from '@/hooks/useAuth';
 import DashboardLayout from '@/layouts/DashboardLayout';
+import AddEmployeePage from '@/pages/admin/AddEmployeePage';
 import AdminDashboard from '@/pages/admin/AdminDashboard';
+import DepartmentsPage from '@/pages/admin/DepartmentsPage';
+import EditEmployeePage from '@/pages/admin/EditEmployeePage';
+import EmployeeDetailsPage from '@/pages/admin/EmployeeDetailsPage';
+import EmployeeManagement from '@/pages/admin/EmployeeManagement';
+import LeaveBalancesPage from '@/pages/admin/LeaveBalancesPage';
 import LoginPage from '@/pages/auth/LoginPage';
 import ModulePlaceholderPage from '@/pages/common/ModulePlaceholderPage';
 import EmployeeDashboard from '@/pages/employee/EmployeeDashboard';
@@ -39,9 +45,12 @@ function AppRoutes() {
           {/* Admin routes */}
           <Route element={<RoleBasedRoute allowedRoles={[ROLES.ADMIN]} />}>
             <Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
-            <Route path={ROUTES.ADMIN_EMPLOYEES} element={<ModulePlaceholderPage title="Employees" />} />
-            <Route path={ROUTES.ADMIN_DEPARTMENTS} element={<ModulePlaceholderPage title="Departments" />} />
-            <Route path={ROUTES.ADMIN_LEAVE_BALANCES} element={<ModulePlaceholderPage title="Leave Balances" />} />
+            <Route path={ROUTES.ADMIN_EMPLOYEES} element={<EmployeeManagement />} />
+            <Route path={ROUTES.ADMIN_EMPLOYEE_NEW} element={<AddEmployeePage />} />
+            <Route path={ROUTES.ADMIN_EMPLOYEE_DETAIL} element={<EmployeeDetailsPage />} />
+            <Route path={ROUTES.ADMIN_EMPLOYEE_EDIT} element={<EditEmployeePage />} />
+            <Route path={ROUTES.ADMIN_DEPARTMENTS} element={<DepartmentsPage />} />
+            <Route path={ROUTES.ADMIN_LEAVE_BALANCES} element={<LeaveBalancesPage />} />
             <Route path={ROUTES.ADMIN_PROFILE} element={<ModulePlaceholderPage title="My Profile" />} />
           </Route>
 

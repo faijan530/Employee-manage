@@ -1,0 +1,33 @@
+@reference "../base/variables.css";
+
+.employee-table__identity {
+  @apply flex items-center gap-2.5;
+}
+
+.employee-table__identity-meta {
+  @apply flex flex-col min-w-0;
+}
+
+.employee-table__name {
+  @apply font-medium text-text-primary leading-tight;
+}
+
+.employee-table__email {
+  @apply text-xs text-text-secondary leading-tight;
+}
+
+.employee-table__actions {
+  @apply flex items-center gap-1;
+}
+
+.employee-table__action-btn {
+  @apply inline-flex h-8 w-8 items-center justify-center rounded-md text-text-secondary transition-colors hover:bg-page-bg hover:text-text-primary cursor-pointer;
+}
+
+.employee-table__action-btn--danger {
+  @apply hover:bg-danger-bg hover:text-danger;
+}
+
+.employee-table__action-btn:disabled {
+  @apply cursor-not-allowed opacity-35 hover:bg-transparent hover:text-text-secondary;
+}

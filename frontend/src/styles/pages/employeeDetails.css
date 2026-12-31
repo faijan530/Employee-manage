@@ -1,0 +1,49 @@
+@reference "../base/variables.css";
+
+.employee-details-page {
+  @apply flex flex-col gap-6;
+}
+
+.employee-details-page__toolbar {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.employee-details-page__actions {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.employee-details__hero {
+  @apply flex flex-wrap items-center gap-4 border-b border-border pb-5 mb-5;
+}
+
+.employee-details__heading {
+  @apply flex-1 min-w-0;
+}
+
+.employee-details__name {
+  @apply text-xl font-semibold text-text-primary leading-tight;
+}
+
+.employee-details__sub {
+  @apply text-sm text-text-secondary;
+}
+
+.employee-details__grid {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3;
+}
+
+.employee-details__item {
+  @apply flex flex-col gap-1;
+}
+
+.employee-details__label {
+  @apply text-xs font-medium uppercase tracking-wide text-text-secondary;
+}
+
+.employee-details__value {
+  @apply text-sm font-medium text-text-primary;
+}
+
+.employee-details-page__section-title {
+  @apply text-base font-semibold text-text-primary;
+}

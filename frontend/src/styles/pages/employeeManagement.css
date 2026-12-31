@@ -1,0 +1,13 @@
+@reference "../base/variables.css";
+
+.employee-mgmt {
+  @apply flex flex-col gap-5;
+}
+
+.employee-mgmt__header {
+  @apply flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.employee-mgmt__subtitle {
+  @apply text-sm text-text-secondary;
+}

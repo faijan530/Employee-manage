@@ -7,7 +7,9 @@ export const ROUTES = {
 
   ADMIN_DASHBOARD: '/admin/dashboard',
   ADMIN_EMPLOYEES: '/admin/employees',
+  ADMIN_EMPLOYEE_NEW: '/admin/employees/new',
   ADMIN_EMPLOYEE_DETAIL: '/admin/employees/:id',
+  ADMIN_EMPLOYEE_EDIT: '/admin/employees/:id/edit',
   ADMIN_DEPARTMENTS: '/admin/departments',
   ADMIN_LEAVE_BALANCES: '/admin/leave-balances',
   ADMIN_PROFILE: '/admin/profile',

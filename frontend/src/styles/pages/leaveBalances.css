@@ -1,0 +1,29 @@
+@reference "../base/variables.css";
+
+.leave-balances-page {
+  @apply flex flex-col gap-5;
+}
+
+.leave-balances-page__controls {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-2;
+}
+
+.leave-balance-grid {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-3;
+}
+
+.leave-balance-stats {
+  @apply grid grid-cols-3 gap-2 text-center;
+}
+
+.leave-balance-stats__label {
+  @apply text-xs text-text-secondary;
+}
+
+.leave-balance-stats__value {
+  @apply mt-1 text-xl font-semibold text-text-primary;
+}
+
+.leave-balance-stats__value--accent {
+  @apply text-primary;
+}

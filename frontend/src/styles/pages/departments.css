@@ -1,0 +1,21 @@
+@reference "../base/variables.css";
+
+.departments-page {
+  @apply flex flex-col gap-5;
+}
+
+.departments-page__subtitle {
+  @apply text-sm text-text-secondary;
+}
+
+.departments-grid {
+  @apply grid grid-cols-1 gap-4 md:grid-cols-2;
+}
+
+.department-card__icon {
+  @apply flex h-9 w-9 items-center justify-center rounded-lg bg-primary-soft text-primary;
+}
+
+.department-card__desc {
+  @apply text-sm text-text-secondary leading-relaxed;
+}
