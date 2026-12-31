@@ -1,0 +1,19 @@
+# Environment variables (never commit real secrets)
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+node_modules/
+dist/
+target/
+coverage/
+logs/
+*.log
+
+# IDE / OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

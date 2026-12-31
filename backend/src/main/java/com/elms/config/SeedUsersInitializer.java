@@ -12,6 +12,7 @@ import com.elms.repository.LeaveBalanceRepository;
 import com.elms.repository.UserRepository;
 import java.time.LocalDate;
 import java.time.Year;
+import java.util.Arrays;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -148,10 +149,9 @@ public class SeedUsersInitializer implements ApplicationRunner {
         if (!existing.isEmpty()) {
             return;
         }
-        leaveBalanceRepository.saveAll(List.of(
-                new LeaveBalance(employee, LeaveType.CASUAL, currentYear, 12),
-                new LeaveBalance(employee, LeaveType.SICK, currentYear, 10),
-                new LeaveBalance(employee, LeaveType.EARNED, currentYear, 15)
-        ));
+        List<LeaveBalance> balances = Arrays.stream(LeaveType.values())
+                .map(type -> new LeaveBalance(employee, type, currentYear, type.getDefaultAnnualQuota()))
+                .toList();
+        leaveBalanceRepository.saveAll(balances);
     }
 }

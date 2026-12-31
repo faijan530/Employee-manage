@@ -31,10 +31,6 @@ const ProfilePage = lazy(() => import('@/pages/employee/ProfilePage'));
 const ForbiddenPage = lazy(() => import('@/pages/errors/ForbiddenPage'));
 const NotFoundPage = lazy(() => import('@/pages/errors/NotFoundPage'));
 
-const ComponentPreview = import.meta.env.DEV
-  ? lazy(() => import('@/pages/setup/ComponentPreview'))
-  : null;
-
 function RouteFallback() {
   return <Spinner size="large" label="Loading page..." />;
 }
@@ -89,10 +85,6 @@ function AppRoutes() {
         </Route>
 
         <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
-
-        {import.meta.env.DEV && ComponentPreview && (
-          <Route path="/component-preview" element={<ComponentPreview />} />
-        )}
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
