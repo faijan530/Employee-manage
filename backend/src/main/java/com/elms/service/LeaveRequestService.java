@@ -111,7 +111,8 @@ public class LeaveRequestService {
     @Transactional
     public LeaveRequestResponse cancelLeave(Long id, CustomUserDetails principal) {
         Long employeeId = requireEmployeeId(principal);
-        LeaveRequest leaveRequest = findDetailedLeave(id);
+        LeaveRequest leaveRequest = leaveRequestRepository.findDetailedByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Leave request not found with ID: " + id));
 
         if (!leaveRequest.getEmployee().getId().equals(employeeId)) {
             throw new UnauthorizedActionException("You can only cancel your own leave requests");
@@ -178,7 +179,8 @@ public class LeaveRequestService {
     public LeaveRequestResponse rejectLeave(
             Long id, RejectLeaveRequest request, CustomUserDetails principal) {
         Long managerId = requireEmployeeId(principal);
-        LeaveRequest leaveRequest = findDetailedLeave(id);
+        LeaveRequest leaveRequest = leaveRequestRepository.findDetailedByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Leave request not found with ID: " + id));
         enforceManagerApprovalAccess(leaveRequest, managerId);
 
         if (leaveRequest.getStatus() != LeaveStatus.PENDING) {

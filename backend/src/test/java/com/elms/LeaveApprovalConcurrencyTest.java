@@ -153,6 +153,65 @@ class LeaveApprovalConcurrencyTest {
         assertThat(unchanged.getStatus()).isEqualTo(LeaveStatus.PENDING);
     }
 
+    @Test
+    void concurrentCancelAndApproveLeavesConsistentState() throws Exception {
+        TestSetup setup = createEmployeeAndManager(10);
+        LeaveRequest leave = savePendingLeave(setup.employee(), LeaveType.CASUAL, 3);
+        CustomUserDetails empPrincipal = new CustomUserDetails(
+                setup.employee().getUser().getId(),
+                setup.employee().getId(),
+                setup.employee().getUser().getEmail(),
+                setup.employee().getUser().getPasswordHash(),
+                Role.EMPLOYEE,
+                true);
+
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger successes = new AtomicInteger();
+        AtomicInteger failures = new AtomicInteger();
+
+        try {
+            Future<?> approveFuture = pool.submit(() -> {
+                await(start);
+                try {
+                    leaveRequestService.approveLeave(leave.getId(), setup.managerPrincipal());
+                    successes.incrementAndGet();
+                } catch (RuntimeException ex) {
+                    failures.incrementAndGet();
+                }
+            });
+            Future<?> cancelFuture = pool.submit(() -> {
+                await(start);
+                try {
+                    leaveRequestService.cancelLeave(leave.getId(), empPrincipal);
+                    successes.incrementAndGet();
+                } catch (RuntimeException ex) {
+                    failures.incrementAndGet();
+                }
+            });
+            start.countDown();
+            approveFuture.get();
+            cancelFuture.get();
+        } finally {
+            pool.shutdown();
+        }
+
+        LeaveBalance balance = leaveBalanceRepository
+                .findByEmployeeIdAndLeaveTypeAndLeaveYear(
+                        setup.employee().getId(), LeaveType.CASUAL, LocalDate.now().getYear())
+                .orElseThrow();
+        LeaveRequest finalState = leaveRequestRepository.findById(leave.getId()).orElseThrow();
+
+        assertThat(successes.get()).isEqualTo(1);
+        assertThat(failures.get()).isEqualTo(1);
+        if (finalState.getStatus() == LeaveStatus.APPROVED) {
+            assertThat(balance.getUsedDays()).isEqualTo(3);
+        } else {
+            assertThat(finalState.getStatus()).isEqualTo(LeaveStatus.CANCELLED);
+            assertThat(balance.getUsedDays()).isEqualTo(0);
+        }
+    }
+
     private TestSetup createEmployeeAndManager(int casualTotalDays) {
         String tag = String.valueOf(System.nanoTime());
         Department dept = departmentRepository.findAllByOrderByNameAsc().get(0);

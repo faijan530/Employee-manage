@@ -127,7 +127,7 @@ class LeaveRequestServiceTest {
         LocalDate start = LocalDate.now().plusDays(3);
         LeaveRequest leave = buildLeave(100L, emp, LeaveType.SICK, start, start, LeaveStatus.PENDING);
 
-        when(leaveRequestRepository.findDetailedById(100L)).thenReturn(Optional.of(leave));
+        when(leaveRequestRepository.findDetailedByIdForUpdate(100L)).thenReturn(Optional.of(leave));
         when(employeeRepository.findById(10L)).thenReturn(Optional.of(manager));
         when(leaveRequestRepository.save(leave)).thenReturn(leave);
         when(leaveRequestMapper.toResponse(leave)).thenReturn(null);
@@ -162,7 +162,7 @@ class LeaveRequestServiceTest {
         LocalDate start = LocalDate.now().plusDays(3);
         LeaveRequest leave = buildLeave(100L, emp, LeaveType.CASUAL, start, start, LeaveStatus.APPROVED);
 
-        when(leaveRequestRepository.findDetailedById(100L)).thenReturn(Optional.of(leave));
+        when(leaveRequestRepository.findDetailedByIdForUpdate(100L)).thenReturn(Optional.of(leave));
 
         assertThatThrownBy(() -> leaveRequestService.cancelLeave(100L, principal))
                 .isInstanceOf(BusinessRuleException.class);
