@@ -1,0 +1,30 @@
+@reference "../base/variables.css";
+
+.app-header {
+  @apply sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-card-bg px-4 sm:px-6;
+  height: var(--spacing-header);
+}
+
+.app-header__left {
+  @apply flex items-center gap-3 min-w-0;
+}
+
+.app-header__menu-btn {
+  @apply inline-flex lg:hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border text-text-primary hover:bg-page-bg cursor-pointer;
+}
+
+.app-header__heading {
+  @apply flex flex-col gap-0.5 min-w-0;
+}
+
+.app-header__title {
+  @apply truncate text-lg font-semibold text-text-primary leading-tight;
+}
+
+.app-header__right {
+  @apply flex items-center gap-3 shrink-0;
+}
+
+.app-header__role {
+  @apply hidden md:inline-flex;
+}

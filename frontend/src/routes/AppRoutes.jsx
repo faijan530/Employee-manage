@@ -4,8 +4,10 @@ import Spinner from '@/components/common/Spinner';
 import { ROLES } from '@/constants/roles';
 import { getHomeRouteForRole, ROUTES } from '@/constants/routes';
 import { useAuth } from '@/hooks/useAuth';
+import DashboardLayout from '@/layouts/DashboardLayout';
 import AdminDashboard from '@/pages/admin/AdminDashboard';
 import LoginPage from '@/pages/auth/LoginPage';
+import ModulePlaceholderPage from '@/pages/common/ModulePlaceholderPage';
 import EmployeeDashboard from '@/pages/employee/EmployeeDashboard';
 import ForbiddenPage from '@/pages/errors/ForbiddenPage';
 import NotFoundPage from '@/pages/errors/NotFoundPage';
@@ -33,16 +35,35 @@ function AppRoutes() {
       </Route>
 
       <Route element={<ProtectedRoute />}>
-        <Route element={<RoleBasedRoute allowedRoles={[ROLES.ADMIN]} />}>
-          <Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
-        </Route>
+        <Route element={<DashboardLayout />}>
+          {/* Admin routes */}
+          <Route element={<RoleBasedRoute allowedRoles={[ROLES.ADMIN]} />}>
+            <Route path={ROUTES.ADMIN_DASHBOARD} element={<AdminDashboard />} />
+            <Route path={ROUTES.ADMIN_EMPLOYEES} element={<ModulePlaceholderPage title="Employees" />} />
+            <Route path={ROUTES.ADMIN_DEPARTMENTS} element={<ModulePlaceholderPage title="Departments" />} />
+            <Route path={ROUTES.ADMIN_LEAVE_BALANCES} element={<ModulePlaceholderPage title="Leave Balances" />} />
+            <Route path={ROUTES.ADMIN_PROFILE} element={<ModulePlaceholderPage title="My Profile" />} />
+          </Route>
 
-        <Route element={<RoleBasedRoute allowedRoles={[ROLES.MANAGER]} />}>
-          <Route path={ROUTES.MANAGER_DASHBOARD} element={<ManagerDashboard />} />
-        </Route>
+          {/* Manager routes */}
+          <Route element={<RoleBasedRoute allowedRoles={[ROLES.MANAGER]} />}>
+            <Route path={ROUTES.MANAGER_DASHBOARD} element={<ManagerDashboard />} />
+            <Route path={ROUTES.MANAGER_TEAM} element={<ModulePlaceholderPage title="My Team" />} />
+            <Route path={ROUTES.MANAGER_LEAVE_APPROVALS} element={<ModulePlaceholderPage title="Leave Approvals" />} />
+            <Route path={ROUTES.MANAGER_LEAVE_BALANCE} element={<ModulePlaceholderPage title="My Leave Balance" />} />
+            <Route path={ROUTES.MANAGER_APPLY_LEAVE} element={<ModulePlaceholderPage title="Apply Leave" />} />
+            <Route path={ROUTES.MANAGER_LEAVE_HISTORY} element={<ModulePlaceholderPage title="Leave History" />} />
+            <Route path={ROUTES.MANAGER_PROFILE} element={<ModulePlaceholderPage title="My Profile" />} />
+          </Route>
 
-        <Route element={<RoleBasedRoute allowedRoles={[ROLES.EMPLOYEE]} />}>
-          <Route path={ROUTES.EMPLOYEE_DASHBOARD} element={<EmployeeDashboard />} />
+          {/* Employee routes */}
+          <Route element={<RoleBasedRoute allowedRoles={[ROLES.EMPLOYEE]} />}>
+            <Route path={ROUTES.EMPLOYEE_DASHBOARD} element={<EmployeeDashboard />} />
+            <Route path={ROUTES.EMPLOYEE_PROFILE} element={<ModulePlaceholderPage title="My Profile" />} />
+            <Route path={ROUTES.EMPLOYEE_APPLY_LEAVE} element={<ModulePlaceholderPage title="Apply Leave" />} />
+            <Route path={ROUTES.EMPLOYEE_LEAVE_BALANCE} element={<ModulePlaceholderPage title="Leave Balance" />} />
+            <Route path={ROUTES.EMPLOYEE_LEAVE_HISTORY} element={<ModulePlaceholderPage title="Leave History" />} />
+          </Route>
         </Route>
       </Route>
 

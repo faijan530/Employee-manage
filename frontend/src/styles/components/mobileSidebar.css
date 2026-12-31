@@ -1,0 +1,62 @@
+@reference "../base/variables.css";
+
+.mobile-sidebar-backdrop {
+  @apply fixed inset-0 z-40 bg-sidebar-bg/60 lg:hidden;
+}
+
+.mobile-sidebar {
+  @apply fixed inset-y-0 left-0 z-50 flex w-[260px] max-w-[85vw] flex-col bg-sidebar-bg text-white shadow-xl lg:hidden;
+}
+
+.mobile-sidebar__header {
+  @apply flex items-center justify-between px-4 border-b border-slate-800 shrink-0;
+  height: var(--spacing-header);
+}
+
+.mobile-sidebar__brand {
+  @apply flex items-center gap-2.5;
+}
+
+.mobile-sidebar__logo {
+  @apply flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-white;
+}
+
+.mobile-sidebar__title {
+  @apply text-sm font-semibold text-white leading-tight;
+}
+
+.mobile-sidebar__sub {
+  @apply text-[11px] text-slate-400 leading-tight;
+}
+
+.mobile-sidebar__close {
+  @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-sidebar-text hover:bg-sidebar-hover hover:text-white cursor-pointer;
+}
+
+.mobile-sidebar__nav {
+  @apply flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1;
+}
+
+.mobile-sidebar__footer {
+  @apply flex flex-col gap-3 border-t border-slate-800 p-3 shrink-0;
+}
+
+.mobile-sidebar__user {
+  @apply flex items-center gap-2.5 px-1 min-w-0;
+}
+
+.mobile-sidebar__user-meta {
+  @apply flex flex-col min-w-0;
+}
+
+.mobile-sidebar__user-name {
+  @apply truncate text-sm font-medium text-white;
+}
+
+.mobile-sidebar__user-role {
+  @apply text-xs text-slate-400;
+}
+
+.mobile-sidebar__logout {
+  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-text hover:bg-danger/15 hover:text-red-300 transition-colors cursor-pointer;
+}

@@ -7,6 +7,7 @@
 
   --color-sidebar-bg: #0f172a;
   --color-sidebar-hover: #1e293b;
+  --color-sidebar-text: #cbd5e1;
 
   --color-page-bg: #f8fafc;
   --color-card-bg: #ffffff;
@@ -25,12 +26,13 @@
 
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 
-  --spacing-sidebar: 15.5rem;
-  --spacing-sidebar-collapsed: 4.5rem;
-  --spacing-header: 4rem;
+  --spacing-sidebar: 260px;
+  --spacing-sidebar-collapsed: 76px;
+  --spacing-header: 72px;
 
   --radius-card: 0.75rem;
   --radius-control: 0.5rem;
   --shadow-card: 0 1px 3px 0 rgb(15 23 42 / 0.06), 0 1px 2px -1px rgb(15 23 42 / 0.04);
   --transition-fast: 150ms ease;
+  --transition-sidebar: 200ms ease;
 }

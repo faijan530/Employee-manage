@@ -1,11 +1,11 @@
 @reference "../base/variables.css";
 
 .temp-dash {
-  @apply min-h-screen flex items-center justify-center bg-page-bg px-4;
+  @apply flex flex-col gap-4 max-w-2xl;
 }
 
 .temp-dash__card {
-  @apply w-full max-w-md;
+  @apply w-full;
 }
 
 .temp-dash__body {

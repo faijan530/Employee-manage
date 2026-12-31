@@ -1,0 +1,57 @@
+@reference "../base/variables.css";
+
+.user-dropdown {
+  @apply relative;
+}
+
+.user-dropdown__trigger {
+  @apply flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-page-bg cursor-pointer;
+}
+
+.user-dropdown__info {
+  @apply hidden sm:flex sm:flex-col sm:min-w-0;
+}
+
+.user-dropdown__name {
+  @apply truncate max-w-[140px] text-sm font-medium text-text-primary leading-tight;
+}
+
+.user-dropdown__role {
+  @apply text-xs text-text-secondary leading-tight;
+}
+
+.user-dropdown__chevron {
+  @apply text-text-secondary transition-transform shrink-0;
+}
+
+.user-dropdown__chevron--open {
+  @apply rotate-180;
+}
+
+.user-dropdown__menu {
+  @apply absolute right-0 mt-2 w-60 rounded-xl border border-border bg-card-bg p-1.5 shadow-lg z-40;
+}
+
+.user-dropdown__header {
+  @apply flex flex-col gap-0.5 px-3 py-2.5 border-b border-border mb-1;
+}
+
+.user-dropdown__menu-name {
+  @apply truncate text-sm font-semibold text-text-primary;
+}
+
+.user-dropdown__menu-email {
+  @apply truncate text-xs text-text-secondary;
+}
+
+.user-dropdown__menu-badge {
+  @apply mt-1.5;
+}
+
+.user-dropdown__item {
+  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-text-primary hover:bg-page-bg transition-colors cursor-pointer;
+}
+
+.user-dropdown__item--danger {
+  @apply text-danger hover:bg-danger-bg/60;
+}

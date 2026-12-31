@@ -1,0 +1,26 @@
+@reference "../base/variables.css";
+
+.sidebar-item {
+  @apply flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-sidebar-text no-underline transition-colors whitespace-nowrap;
+  transition-duration: var(--transition-fast);
+}
+
+.sidebar-item:hover {
+  @apply bg-sidebar-hover text-white;
+}
+
+.sidebar-item--active {
+  @apply bg-primary text-white hover:bg-primary-hover;
+}
+
+.sidebar-item--collapsed {
+  @apply justify-center px-0;
+}
+
+.sidebar-item__icon {
+  @apply shrink-0;
+}
+
+.sidebar-item__label {
+  @apply truncate;
+}

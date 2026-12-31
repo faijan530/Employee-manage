@@ -1,0 +1,9 @@
+@reference "../base/variables.css";
+
+.placeholder-page {
+  @apply flex flex-col gap-4 max-w-2xl;
+}
+
+.placeholder-page__text {
+  @apply text-sm text-text-secondary leading-relaxed;
+}

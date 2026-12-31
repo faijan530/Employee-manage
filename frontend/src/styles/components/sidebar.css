@@ -1,0 +1,84 @@
+@reference "../base/variables.css";
+
+.sidebar {
+  @apply hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 z-30 bg-sidebar-bg text-white border-r border-slate-800;
+  width: var(--spacing-sidebar);
+  transition: width var(--transition-sidebar);
+}
+
+.sidebar--collapsed {
+  width: var(--spacing-sidebar-collapsed);
+}
+
+.sidebar__inner {
+  @apply flex h-full flex-col;
+}
+
+.sidebar__brand {
+  @apply flex items-center gap-3 px-4 border-b border-slate-800 shrink-0;
+  height: var(--spacing-header);
+}
+
+.sidebar__brand--collapsed {
+  @apply justify-center px-0;
+}
+
+.sidebar__logo {
+  @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-white;
+}
+
+.sidebar__brand-text {
+  @apply flex flex-col min-w-0;
+}
+
+.sidebar__brand-name {
+  @apply text-sm font-semibold tracking-tight text-white leading-tight;
+}
+
+.sidebar__brand-sub {
+  @apply truncate text-[11px] text-slate-400 leading-tight;
+}
+
+.sidebar__nav {
+  @apply flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1;
+}
+
+.sidebar__toggle-row {
+  @apply px-3 py-2 border-t border-slate-800;
+}
+
+.sidebar__toggle-btn {
+  @apply flex w-full items-center justify-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium text-sidebar-text hover:bg-sidebar-hover hover:text-white transition-colors cursor-pointer;
+}
+
+.sidebar__footer {
+  @apply flex flex-col gap-3 border-t border-slate-800 p-3 shrink-0;
+}
+
+.sidebar__user {
+  @apply flex items-center gap-2.5 px-1 min-w-0;
+}
+
+.sidebar__user--collapsed {
+  @apply justify-center px-0;
+}
+
+.sidebar__user-meta {
+  @apply flex flex-col min-w-0;
+}
+
+.sidebar__user-name {
+  @apply truncate text-sm font-medium text-white;
+}
+
+.sidebar__user-role {
+  @apply text-xs text-slate-400;
+}
+
+.sidebar__logout {
+  @apply flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-sidebar-text hover:bg-danger/15 hover:text-red-300 transition-colors cursor-pointer;
+}
+
+.sidebar__logout--collapsed {
+  @apply justify-center px-0;
+}

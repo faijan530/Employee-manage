@@ -1,0 +1,24 @@
+@reference "../base/variables.css";
+
+.dashboard-layout {
+  @apply min-h-screen bg-page-bg flex flex-col;
+}
+
+.dashboard-layout__main {
+  @apply flex flex-1 flex-col min-w-0;
+  transition: padding-left var(--transition-sidebar);
+}
+
+@media (min-width: 1024px) {
+  .dashboard-layout__main {
+    padding-left: var(--spacing-sidebar);
+  }
+
+  .dashboard-layout__main--collapsed {
+    padding-left: var(--spacing-sidebar-collapsed);
+  }
+}
+
+.dashboard-layout__content {
+  @apply flex-1 w-full p-4 sm:p-6;
+}
