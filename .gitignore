@@ -35,5 +35,9 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
+### Logs & Temp ###
+*.log
+*.tmp
+
 ### VS Code ###
 .vscode/
