@@ -1,22 +1,33 @@
 @reference "../base/variables.css";
 
 .sidebar {
-  @apply hidden lg:flex lg:flex-col lg:fixed lg:inset-y-0 lg:left-0 z-30 bg-sidebar-bg text-white border-r border-slate-800;
-  width: var(--spacing-sidebar);
-  transition: width var(--transition-sidebar);
+  display: none;
+  background-color: var(--color-sidebar-bg);
+  color: #ffffff;
+  border-right: 1px solid #1e293b;
+  min-width: 0;
+  overflow: hidden;
 }
 
-.sidebar--collapsed {
-  width: var(--spacing-sidebar-collapsed);
+@media (min-width: 1024px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    width: var(--current-sidebar-width);
+    z-index: 20;
+  }
 }
 
 .sidebar__inner {
-  @apply flex h-full flex-col;
+  @apply flex h-full w-full flex-col min-w-0;
 }
 
 .sidebar__brand {
   @apply flex items-center gap-3 px-4 border-b border-slate-800 shrink-0;
-  height: var(--spacing-header);
+  height: var(--header-height);
 }
 
 .sidebar__brand--collapsed {
@@ -40,11 +51,11 @@
 }
 
 .sidebar__nav {
-  @apply flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1;
+  @apply flex-1 overflow-y-auto overflow-x-hidden px-3 py-4 flex flex-col gap-1;
 }
 
 .sidebar__toggle-row {
-  @apply px-3 py-2 border-t border-slate-800;
+  @apply px-3 py-2 border-t border-slate-800 shrink-0;
 }
 
 .sidebar__toggle-btn {

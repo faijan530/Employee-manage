@@ -1,24 +1,30 @@
 @reference "../base/variables.css";
 
 .dashboard-layout {
-  @apply min-h-screen bg-page-bg flex flex-col;
-}
-
-.dashboard-layout__main {
-  @apply flex flex-1 flex-col min-w-0;
-  transition: padding-left var(--transition-sidebar);
+  --current-sidebar-width: var(--sidebar-width);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--color-page-bg);
 }
 
 @media (min-width: 1024px) {
-  .dashboard-layout__main {
-    padding-left: var(--spacing-sidebar);
+  .dashboard-layout {
+    grid-template-columns: var(--current-sidebar-width) minmax(0, 1fr);
+    transition: grid-template-columns var(--transition-sidebar);
   }
 
-  .dashboard-layout__main--collapsed {
-    padding-left: var(--spacing-sidebar-collapsed);
+  .dashboard-layout--collapsed {
+    --current-sidebar-width: var(--sidebar-collapsed-width);
   }
 }
 
+.dashboard-layout__main {
+  @apply flex flex-col min-w-0 w-full;
+}
+
 .dashboard-layout__content {
-  @apply flex-1 w-full p-4 sm:p-6;
+  @apply flex-1 w-full min-w-0 p-4 sm:p-6;
+  box-sizing: border-box;
 }

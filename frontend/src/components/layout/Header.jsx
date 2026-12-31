@@ -1,14 +1,9 @@
 import { Menu } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
-import StatusBadge from '@/components/common/StatusBadge';
 import UserDropdown from '@/components/layout/UserDropdown';
-import { ROLE_LABELS } from '@/constants/roles';
-import { useAuth } from '@/hooks/useAuth';
 import '@/styles/components/header.css';
 
 function Header({ title, breadcrumbs = [], onOpenMobileSidebar, onRequestLogout }) {
-  const { role } = useAuth();
-
   return (
     <header className="app-header">
       <div className="app-header__left">
@@ -28,13 +23,6 @@ function Header({ title, breadcrumbs = [], onOpenMobileSidebar, onRequestLogout 
       </div>
 
       <div className="app-header__right">
-        {role && (
-          <StatusBadge
-            status="ACTIVE"
-            label={ROLE_LABELS[role] || role}
-            className="app-header__role"
-          />
-        )}
         <UserDropdown onRequestLogout={onRequestLogout} />
       </div>
     </header>

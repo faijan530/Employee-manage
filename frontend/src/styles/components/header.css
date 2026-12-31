@@ -1,12 +1,12 @@
 @reference "../base/variables.css";
 
 .app-header {
-  @apply sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-border bg-card-bg px-4 sm:px-6;
-  height: var(--spacing-header);
+  @apply sticky top-0 z-30 flex items-center justify-between gap-4 border-b border-border bg-card-bg px-4 sm:px-6 min-w-0;
+  min-height: var(--header-height);
 }
 
 .app-header__left {
-  @apply flex items-center gap-3 min-w-0;
+  @apply flex items-center gap-3 min-w-0 flex-1;
 }
 
 .app-header__menu-btn {
@@ -23,8 +23,4 @@
 
 .app-header__right {
   @apply flex items-center gap-3 shrink-0;
-}
-
-.app-header__role {
-  @apply hidden md:inline-flex;
 }

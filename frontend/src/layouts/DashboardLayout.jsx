@@ -44,7 +44,14 @@ function DashboardLayout() {
   };
 
   return (
-    <div className="dashboard-layout">
+    <div
+      className={[
+        'dashboard-layout',
+        isCollapsed ? 'dashboard-layout--collapsed' : '',
+      ]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <Sidebar
         isCollapsed={isCollapsed}
         onToggle={toggleSidebar}
@@ -57,14 +64,7 @@ function DashboardLayout() {
         onRequestLogout={() => setLogoutDialogOpen(true)}
       />
 
-      <div
-        className={[
-          'dashboard-layout__main',
-          isCollapsed ? 'dashboard-layout__main--collapsed' : '',
-        ]
-          .filter(Boolean)
-          .join(' ')}
-      >
+      <div className="dashboard-layout__main">
         <Header
           title={pageTitle}
           breadcrumbs={breadcrumbs}
