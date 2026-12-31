@@ -1,0 +1,17 @@
+@reference "../base/variables.css";
+
+.elms-skeleton {
+  @apply block rounded bg-border/80 animate-pulse;
+}
+
+.elms-skeleton--text {
+  @apply h-4 w-full;
+}
+
+.elms-skeleton--card {
+  @apply h-28 w-full rounded-xl;
+}
+
+.elms-skeleton--table {
+  @apply h-10 w-full rounded-md;
+}

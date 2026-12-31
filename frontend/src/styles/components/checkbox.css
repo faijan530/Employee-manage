@@ -1,0 +1,29 @@
+@reference "../base/variables.css";
+
+.elms-checkbox-group {
+  @apply flex flex-col gap-1;
+}
+
+.elms-checkbox-label {
+  @apply inline-flex items-start gap-2.5 text-sm text-text-primary cursor-pointer select-none;
+}
+
+.elms-checkbox-label--disabled {
+  @apply cursor-not-allowed opacity-60;
+}
+
+.elms-checkbox {
+  @apply mt-0.5 h-4 w-4 rounded border-border-strong accent-primary cursor-pointer;
+}
+
+.elms-checkbox:disabled {
+  @apply cursor-not-allowed;
+}
+
+.elms-checkbox__text {
+  @apply flex flex-col;
+}
+
+.elms-checkbox__helper {
+  @apply text-xs text-text-secondary;
+}

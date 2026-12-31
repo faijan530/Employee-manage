@@ -1,0 +1,26 @@
+@reference "../base/variables.css";
+
+.elms-select-wrap {
+  @apply relative flex items-center;
+}
+
+.elms-select {
+  @apply w-full appearance-none rounded-lg border border-border-strong bg-card-bg py-2 pl-3 pr-9 text-sm text-text-primary transition-colors cursor-pointer;
+  transition-duration: var(--transition-fast);
+}
+
+.elms-select:focus {
+  @apply border-primary outline-2 outline-offset-0 outline-primary/20;
+}
+
+.elms-select:disabled {
+  @apply cursor-not-allowed bg-page-bg text-text-secondary;
+}
+
+.elms-select--error {
+  @apply border-danger focus:border-danger focus:outline-danger/20;
+}
+
+.elms-select__chevron {
+  @apply pointer-events-none absolute right-3 text-text-secondary;
+}

@@ -1,0 +1,23 @@
+@reference "../base/variables.css";
+
+.elms-textarea {
+  @apply w-full rounded-lg border border-border-strong bg-card-bg px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary/70 transition-colors resize-y;
+  min-height: 5.5rem;
+  transition-duration: var(--transition-fast);
+}
+
+.elms-textarea:focus {
+  @apply border-primary outline-2 outline-offset-0 outline-primary/20;
+}
+
+.elms-textarea:disabled {
+  @apply cursor-not-allowed bg-page-bg text-text-secondary;
+}
+
+.elms-textarea[readonly] {
+  @apply bg-page-bg;
+}
+
+.elms-textarea--error {
+  @apply border-danger focus:border-danger focus:outline-danger/20;
+}

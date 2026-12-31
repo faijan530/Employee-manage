@@ -8,8 +8,20 @@
   }
 
   body {
-    @apply bg-page-bg text-text-primary font-sans antialiased;
+    @apply bg-page-bg text-text-primary font-sans antialiased text-sm leading-relaxed;
     margin: 0;
+  }
+
+  h1 {
+    @apply text-[1.75rem] font-semibold tracking-tight leading-tight text-text-primary;
+  }
+
+  h2 {
+    @apply text-lg font-semibold leading-snug text-text-primary;
+  }
+
+  h3 {
+    @apply text-base font-semibold leading-snug text-text-primary;
   }
 
   *,
@@ -20,5 +32,28 @@
 
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

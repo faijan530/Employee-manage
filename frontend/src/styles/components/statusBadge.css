@@ -1,0 +1,25 @@
+@reference "../base/variables.css";
+
+.elms-status-badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium whitespace-nowrap;
+}
+
+.elms-status-badge__dot {
+  @apply h-1.5 w-1.5 rounded-full bg-current;
+}
+
+.elms-status-badge--success {
+  @apply bg-success-bg text-green-800;
+}
+
+.elms-status-badge--warning {
+  @apply bg-warning-bg text-amber-800;
+}
+
+.elms-status-badge--danger {
+  @apply bg-danger-bg text-red-800;
+}
+
+.elms-status-badge--neutral {
+  @apply bg-border text-text-primary;
+}

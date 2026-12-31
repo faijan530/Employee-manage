@@ -1,0 +1,54 @@
+@reference "../base/variables.css";
+
+.elms-field {
+  @apply flex flex-col gap-1.5;
+}
+
+.elms-field__label {
+  @apply text-sm font-medium text-text-primary;
+}
+
+.elms-field__required {
+  @apply ml-0.5 text-danger;
+}
+
+.elms-input-wrap {
+  @apply relative flex items-center;
+}
+
+.elms-input-wrap__icon {
+  @apply pointer-events-none absolute left-3 text-text-secondary;
+}
+
+.elms-input {
+  @apply w-full rounded-lg border border-border-strong bg-card-bg px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary/70 transition-colors;
+  transition-duration: var(--transition-fast);
+}
+
+.elms-input:focus {
+  @apply border-primary outline-2 outline-offset-0 outline-primary/20;
+}
+
+.elms-input:disabled {
+  @apply cursor-not-allowed bg-page-bg text-text-secondary;
+}
+
+.elms-input[readonly] {
+  @apply bg-page-bg;
+}
+
+.elms-input--with-icon {
+  @apply pl-9;
+}
+
+.elms-input--error {
+  @apply border-danger focus:border-danger focus:outline-danger/20;
+}
+
+.elms-field__helper {
+  @apply text-xs text-text-secondary;
+}
+
+.elms-field__error {
+  @apply text-xs font-medium text-danger;
+}

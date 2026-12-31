@@ -1,0 +1,21 @@
+@reference "../base/variables.css";
+
+.elms-error-state {
+  @apply flex flex-col items-center justify-center rounded-xl border border-danger/25 bg-card-bg px-6 py-12 text-center;
+}
+
+.elms-error-state__icon {
+  @apply mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger;
+}
+
+.elms-error-state__title {
+  @apply text-base font-semibold text-text-primary;
+}
+
+.elms-error-state__message {
+  @apply mt-1 max-w-sm text-sm text-text-secondary;
+}
+
+.elms-error-state__actions {
+  @apply mt-5 flex flex-wrap items-center justify-center gap-3;
+}

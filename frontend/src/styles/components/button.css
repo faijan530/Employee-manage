@@ -1,0 +1,54 @@
+@reference "../base/variables.css";
+
+.elms-btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors cursor-pointer whitespace-nowrap select-none;
+  transition-duration: var(--transition-fast);
+}
+
+.elms-btn:disabled {
+  @apply cursor-not-allowed opacity-60;
+}
+
+.elms-btn--small {
+  @apply px-3 py-1.5 text-xs;
+}
+
+.elms-btn--medium {
+  @apply px-4 py-2 text-sm;
+}
+
+.elms-btn--large {
+  @apply px-5 py-2.5 text-base;
+}
+
+.elms-btn--primary {
+  @apply bg-primary text-white hover:bg-primary-hover;
+}
+
+.elms-btn--secondary {
+  @apply bg-sidebar-bg text-white hover:bg-sidebar-hover;
+}
+
+.elms-btn--outline {
+  @apply border border-border-strong bg-card-bg text-text-primary hover:bg-page-bg;
+}
+
+.elms-btn--danger {
+  @apply bg-danger text-white hover:bg-red-700;
+}
+
+.elms-btn--success {
+  @apply bg-success text-white hover:bg-green-700;
+}
+
+.elms-btn--ghost {
+  @apply bg-transparent text-text-secondary hover:bg-border/60 hover:text-text-primary;
+}
+
+.elms-btn--full {
+  @apply w-full;
+}
+
+.elms-btn__spinner {
+  @apply h-4 w-4 animate-spin;
+}

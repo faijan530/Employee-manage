@@ -1,0 +1,25 @@
+@reference "../base/variables.css";
+
+.elms-spinner {
+  @apply inline-flex items-center gap-2 text-primary;
+}
+
+.elms-spinner__icon {
+  @apply animate-spin;
+}
+
+.elms-spinner--small .elms-spinner__icon {
+  @apply h-4 w-4;
+}
+
+.elms-spinner--medium .elms-spinner__icon {
+  @apply h-6 w-6;
+}
+
+.elms-spinner--large .elms-spinner__icon {
+  @apply h-9 w-9;
+}
+
+.elms-spinner__label {
+  @apply text-sm text-text-secondary;
+}

@@ -1,0 +1,5 @@
+@reference "../base/variables.css";
+
+.elms-confirm-message {
+  @apply text-sm text-text-secondary leading-relaxed;
+}

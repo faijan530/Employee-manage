@@ -1,0 +1,33 @@
+@reference "../base/variables.css";
+
+.elms-pagination {
+  @apply flex flex-col gap-3 rounded-xl border border-border bg-card-bg px-4 py-3 sm:flex-row sm:items-center sm:justify-between;
+}
+
+.elms-pagination__info {
+  @apply flex flex-wrap items-center gap-3 text-xs text-text-secondary;
+}
+
+.elms-pagination__size {
+  @apply inline-flex items-center gap-2;
+}
+
+.elms-pagination__select {
+  @apply rounded-md border border-border-strong bg-card-bg px-2 py-1 text-xs text-text-primary cursor-pointer;
+}
+
+.elms-pagination__controls {
+  @apply flex flex-wrap items-center gap-1;
+}
+
+.elms-pagination__btn {
+  @apply inline-flex h-8 min-w-8 items-center justify-center rounded-md border border-border bg-card-bg px-2 text-xs font-medium text-text-primary transition-colors hover:bg-page-bg cursor-pointer;
+}
+
+.elms-pagination__btn:disabled {
+  @apply cursor-not-allowed opacity-45 hover:bg-card-bg;
+}
+
+.elms-pagination__btn--active {
+  @apply border-primary bg-primary text-white hover:bg-primary-hover;
+}

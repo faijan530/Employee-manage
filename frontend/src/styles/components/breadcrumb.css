@@ -1,0 +1,21 @@
+@reference "../base/variables.css";
+
+.elms-breadcrumb {
+  @apply flex items-center text-xs text-text-secondary;
+}
+
+.elms-breadcrumb__list {
+  @apply flex flex-wrap items-center gap-1.5 list-none m-0 p-0;
+}
+
+.elms-breadcrumb__item {
+  @apply inline-flex items-center gap-1.5;
+}
+
+.elms-breadcrumb__link {
+  @apply text-text-secondary hover:text-primary transition-colors no-underline;
+}
+
+.elms-breadcrumb__current {
+  @apply font-medium text-text-primary;
+}

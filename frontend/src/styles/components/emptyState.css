@@ -1,0 +1,21 @@
+@reference "../base/variables.css";
+
+.elms-empty-state {
+  @apply flex flex-col items-center justify-center rounded-xl border border-dashed border-border-strong bg-card-bg px-6 py-12 text-center;
+}
+
+.elms-empty-state__icon {
+  @apply mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-page-bg text-text-secondary;
+}
+
+.elms-empty-state__title {
+  @apply text-base font-semibold text-text-primary;
+}
+
+.elms-empty-state__description {
+  @apply mt-1 max-w-sm text-sm text-text-secondary;
+}
+
+.elms-empty-state__action {
+  @apply mt-5;
+}

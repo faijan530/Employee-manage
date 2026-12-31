@@ -1,0 +1,21 @@
+@reference "../base/variables.css";
+
+.elms-search-bar {
+  @apply relative flex items-center w-full max-w-sm;
+}
+
+.elms-search-bar__icon {
+  @apply pointer-events-none absolute left-3 text-text-secondary;
+}
+
+.elms-search-bar__input {
+  @apply w-full rounded-lg border border-border-strong bg-card-bg py-2 pl-9 pr-9 text-sm text-text-primary placeholder:text-text-secondary/70 transition-colors;
+}
+
+.elms-search-bar__input:focus {
+  @apply border-primary outline-2 outline-offset-0 outline-primary/20;
+}
+
+.elms-search-bar__clear {
+  @apply absolute right-2 inline-flex h-6 w-6 items-center justify-center rounded-md text-text-secondary hover:bg-page-bg hover:text-text-primary cursor-pointer;
+}

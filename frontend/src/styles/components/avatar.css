@@ -1,0 +1,21 @@
+@reference "../base/variables.css";
+
+.elms-avatar {
+  @apply inline-flex shrink-0 items-center justify-center rounded-full bg-primary-soft font-semibold text-primary overflow-hidden select-none;
+}
+
+.elms-avatar--small {
+  @apply h-8 w-8 text-xs;
+}
+
+.elms-avatar--medium {
+  @apply h-10 w-10 text-sm;
+}
+
+.elms-avatar--large {
+  @apply h-12 w-12 text-base;
+}
+
+.elms-avatar__img {
+  @apply h-full w-full object-cover;
+}

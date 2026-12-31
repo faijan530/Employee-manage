@@ -1,0 +1,14 @@
+@reference "../base/variables.css";
+
+.elms-toast {
+  @apply rounded-lg border border-border bg-card-bg text-sm font-medium text-text-primary shadow-md;
+  padding: 0.75rem 1rem;
+}
+
+.elms-toast-success {
+  @apply border-success/30;
+}
+
+.elms-toast-error {
+  @apply border-danger/30;
+}
