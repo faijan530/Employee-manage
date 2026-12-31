@@ -16,3 +16,13 @@ app:
   jwt:
     secret: test-jwt-secret-key-for-elms-integration-tests-32-chars
     expiration-ms: 3600000
+  seed:
+    admin:
+      email: ${SEED_ADMIN_EMAIL:admin@elms.com}
+      password: ${SEED_ADMIN_PASSWORD:test-admin-pass}
+    manager:
+      email: ${SEED_MANAGER_EMAIL:}
+      password: ${SEED_MANAGER_PASSWORD:}
+    employee:
+      email: ${SEED_EMPLOYEE_EMAIL:}
+      password: ${SEED_EMPLOYEE_PASSWORD:}

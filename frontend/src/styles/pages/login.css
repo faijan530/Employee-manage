@@ -1,0 +1,29 @@
+@reference "../base/variables.css";
+
+.login-card {
+  @apply flex flex-col gap-6;
+}
+
+.login-card__header {
+  @apply flex flex-col gap-1.5;
+}
+
+.login-card__title {
+  @apply text-2xl font-semibold tracking-tight text-text-primary;
+}
+
+.login-card__subtitle {
+  @apply text-sm text-text-secondary;
+}
+
+.login-alert {
+  @apply flex items-start gap-2.5 rounded-lg border border-danger/25 bg-danger-bg px-3.5 py-2.5 text-sm text-red-800;
+}
+
+.login-form {
+  @apply flex flex-col gap-4;
+}
+
+.login-form__submit {
+  @apply mt-2;
+}

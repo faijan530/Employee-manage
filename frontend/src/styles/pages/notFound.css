@@ -1,0 +1,29 @@
+@reference "../base/variables.css";
+
+.notfound-page {
+  @apply min-h-screen flex items-center justify-center bg-page-bg px-4;
+}
+
+.notfound-page__card {
+  @apply flex w-full max-w-md flex-col items-center rounded-xl border border-border bg-card-bg p-8 text-center shadow-sm;
+}
+
+.notfound-page__icon {
+  @apply mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary;
+}
+
+.notfound-page__code {
+  @apply text-xs font-semibold uppercase tracking-widest text-text-secondary;
+}
+
+.notfound-page__title {
+  @apply mt-2 text-2xl font-semibold text-text-primary;
+}
+
+.notfound-page__description {
+  @apply mt-2 text-sm text-text-secondary;
+}
+
+.notfound-page__actions {
+  @apply mt-6 flex flex-wrap items-center justify-center gap-3;
+}

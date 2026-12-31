@@ -1,9 +1,9 @@
 import { ROLES } from './roles';
 
 export const ROUTES = {
+  ROOT: '/',
   LOGIN: '/login',
-  UNAUTHORIZED: '/unauthorized',
-  FORBIDDEN: '/forbidden',
+  FORBIDDEN: '/403',
 
   ADMIN_DASHBOARD: '/admin/dashboard',
   ADMIN_EMPLOYEES: '/admin/employees',
@@ -28,6 +28,6 @@ export function getHomeRouteForRole(role) {
     case ROLES.EMPLOYEE:
       return ROUTES.EMPLOYEE_DASHBOARD;
     default:
-      return ROUTES.LOGIN;
+      return ROUTES.FORBIDDEN;
   }
 }

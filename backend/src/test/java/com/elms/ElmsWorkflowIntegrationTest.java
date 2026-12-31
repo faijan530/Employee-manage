@@ -24,6 +24,7 @@ import java.time.LocalDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
@@ -48,12 +49,18 @@ class ElmsWorkflowIntegrationTest {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    @Value("${app.seed.admin.email}")
+    private String adminEmail;
+
+    @Value("${app.seed.admin.password}")
+    private String adminPassword;
+
     private Long engineeringDeptId;
 
     @BeforeEach
     void setUp() {
-        User admin = userRepository.findByEmailIgnoreCase("admin@elms.com").orElseThrow();
-        admin.setPasswordHash(passwordEncoder.encode("admin123"));
+        User admin = userRepository.findByEmailIgnoreCase(adminEmail).orElseThrow();
+        admin.setPasswordHash(passwordEncoder.encode(adminPassword));
         userRepository.save(admin);
 
         engineeringDeptId = departmentRepository.findAllByOrderByNameAsc().stream()
@@ -68,7 +75,7 @@ class ElmsWorkflowIntegrationTest {
         mockMvc.perform(get("/api/v1/employees"))
                 .andExpect(status().isUnauthorized());
 
-        String adminToken = login("admin@elms.com", "admin123");
+        String adminToken = login(adminEmail, adminPassword);
 
         String suffix = String.valueOf(System.nanoTime()).substring(8);
         Long managerId = createEmployee(
