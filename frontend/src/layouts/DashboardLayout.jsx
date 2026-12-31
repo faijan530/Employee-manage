@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Header from '@/components/layout/Header';
@@ -26,6 +26,10 @@ function DashboardLayout() {
   const currentNavItem = findNavItemByPath(location.pathname, role);
   const pageTitle = currentNavItem?.label || 'Dashboard';
   const homeRoute = getHomeRouteForRole(role);
+
+  useEffect(() => {
+    document.title = `${pageTitle} · ELMS`;
+  }, [pageTitle]);
 
   const breadcrumbs = useMemo(() => {
     if (!currentNavItem || currentNavItem.path === homeRoute) {

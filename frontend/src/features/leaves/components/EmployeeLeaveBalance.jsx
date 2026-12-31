@@ -28,30 +28,48 @@ function EmployeeLeaveBalance({ balances, loading, error, onRetry, year }) {
 
   return (
     <div className="leave-balance-grid">
-      {balances.map((item) => (
-        <Card
-          key={item.id}
-          title={LEAVE_TYPE_LABELS[item.leaveType] || item.leaveType}
-          description={`Year ${item.leaveYear}`}
-        >
-          <dl className="leave-balance-stats">
-            <div>
-              <dt className="leave-balance-stats__label">Total</dt>
-              <dd className="leave-balance-stats__value">{item.totalDays}</dd>
+      {balances.map((item) => {
+        const total = Number(item.totalDays) || 0;
+        const used = Number(item.usedDays) || 0;
+        const percent = total > 0 ? Math.min(100, Math.round((used / total) * 100)) : 0;
+
+        return (
+          <Card
+            key={item.id}
+            title={LEAVE_TYPE_LABELS[item.leaveType] || item.leaveType}
+            description={`Year ${item.leaveYear}`}
+          >
+            <dl className="leave-balance-stats">
+              <div>
+                <dt className="leave-balance-stats__label">Allocated</dt>
+                <dd className="leave-balance-stats__value">{item.totalDays}</dd>
+              </div>
+              <div>
+                <dt className="leave-balance-stats__label">Used</dt>
+                <dd className="leave-balance-stats__value">{item.usedDays}</dd>
+              </div>
+              <div>
+                <dt className="leave-balance-stats__label">Remaining</dt>
+                <dd className="leave-balance-stats__value leave-balance-stats__value--accent">
+                  {item.remainingDays}
+                </dd>
+              </div>
+            </dl>
+            <div className="leave-balance-progress">
+              <div className="leave-balance-progress__label">
+                <span>Usage</span>
+                <span>{percent}%</span>
+              </div>
+              <progress
+                className="leave-balance-progress__bar"
+                value={used}
+                max={total > 0 ? total : 1}
+                aria-label={`${LEAVE_TYPE_LABELS[item.leaveType] || item.leaveType} usage: ${used} of ${total} days used`}
+              />
             </div>
-            <div>
-              <dt className="leave-balance-stats__label">Used</dt>
-              <dd className="leave-balance-stats__value">{item.usedDays}</dd>
-            </div>
-            <div>
-              <dt className="leave-balance-stats__label">Remaining</dt>
-              <dd className="leave-balance-stats__value leave-balance-stats__value--accent">
-                {item.remainingDays}
-              </dd>
-            </div>
-          </dl>
-        </Card>
-      ))}
+          </Card>
+        );
+      })}
     </div>
   );
 }

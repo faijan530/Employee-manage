@@ -1,8 +1,7 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { setUnauthorizedHandler } from '@/api/axiosInstance';
+import { AuthContext } from '@/context/authContextValue';
 import { login as loginService, logout as logoutService } from '@/services/authService';
-
-export const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { AlertCircle, Mail } from 'lucide-react';
 import { useForm } from 'react-hook-form';
@@ -18,6 +18,10 @@ function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const [authError, setAuthError] = useState('');
+
+  useEffect(() => {
+    document.title = 'Sign In · ELMS';
+  }, []);
 
   const {
     register,
